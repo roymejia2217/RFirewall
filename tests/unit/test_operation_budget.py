@@ -7,25 +7,25 @@ from unittest.mock import MagicMock
 import pytest
 from tests.fakes.fake_uac import FakeUACAdapter
 
-from jame_firewall.core.entities import (
+from rfirewall.core.entities import (
     FirewallInventory,
     FirewallRule,
     RuleDirection,
     ScanResult,
     SystemStatus,
 )
-from jame_firewall.core.exceptions import OperationDeadlineExceeded
-from jame_firewall.core.execution import (
+from rfirewall.core.exceptions import OperationDeadlineExceeded
+from rfirewall.core.execution import (
     OPERATION_TIMEOUT_SECONDS,
     check_operation_budget,
     operation_budget,
     remaining_operation_seconds,
     renew_operation_budget,
 )
-from jame_firewall.core.rule_identity import MANAGED_GROUP, managed_rule_name
-from jame_firewall.core.use_cases.audit_status import AuditFirewallStatusUseCase
-from jame_firewall.core.use_cases.block_executables import BlockExecutablesUseCase
-from jame_firewall.core.use_cases.unblock_rules import UnblockRulesUseCase
+from rfirewall.core.rule_identity import MANAGED_GROUP, managed_rule_name
+from rfirewall.core.use_cases.audit_status import AuditFirewallStatusUseCase
+from rfirewall.core.use_cases.block_executables import BlockExecutablesUseCase
+from rfirewall.core.use_cases.unblock_rules import UnblockRulesUseCase
 
 
 @dataclass

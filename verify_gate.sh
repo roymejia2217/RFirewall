@@ -2,7 +2,7 @@
 set -euo pipefail
 
 echo "=========================================================="
-echo ">>> INICIANDO QUALITY GATE VERIFICATION: JAMEFIREWALL <<<"
+echo ">>> INICIANDO QUALITY GATE VERIFICATION: RFIREWALL <<<"
 echo "=========================================================="
 
 echo "[1/6] Comprobando Formato y Linters con Ruff..."
@@ -13,7 +13,7 @@ echo "[2/6] Comprobando Tipado Estático Estricto con Mypy..."
 uv run mypy src tests scripts
 
 echo "[3/6] Ejecutando Suite de Pruebas Multiplataforma con Pytest y Cobertura..."
-uv run pytest --cov=src/jame_firewall --cov-branch --cov-report=term-missing
+uv run pytest --cov=src/rfirewall --cov-branch --cov-report=term-missing
 
 echo "[4/6] Verificando Ausencia de Nombres Heredados en src/..."
 if grep -rnI -E "class AdobeFirewallManager|APP_TITLE = \"Firewall Manager\"" src/; then

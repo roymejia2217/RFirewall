@@ -1,15 +1,15 @@
-# JameFirewall
+# RFirewall
 
 Windows desktop application for managing application-specific Windows Defender Firewall rules.
 
-JameFirewall scans configured software directories, identifies executable files,
+RFirewall scans configured software directories, identifies executable files,
 and creates or removes Windows Defender Firewall rules for those applications.
 Blocking is applied to both inbound and outbound traffic. The application also
 audits its managed rules and can discover installed software paths from the
 Windows Registry.
 
-The repository and desktop application use the `JameFirewall` name. Python
-project metadata uses the normalized distribution name `jame-firewall`.
+The repository and desktop application use the `RFirewall` name. Python
+project metadata uses the normalized distribution name `rfirewall`.
 
 ## Table of Contents
 
@@ -23,22 +23,22 @@ project metadata uses the normalized distribution name `jame-firewall`.
 
 ## Install
 
-JameFirewall targets Windows and requires Python 3.11 or later when it is run
+RFirewall targets Windows and requires Python 3.11 or later when it is run
 from source. Clone the repository and synchronize the locked environment with
 [uv](https://docs.astral.sh/uv/):
 
 ```sh
-git clone https://github.com/roymejia2217/JameFirewall.git
-cd JameFirewall
+git clone https://github.com/roymejia2217/RFirewall.git
+cd RFirewall
 uv sync --frozen --python 3.11
 ```
 
 Prebuilt Windows executables are available from
-[GitHub Releases](https://github.com/roymejia2217/JameFirewall/releases).
+[GitHub Releases](https://github.com/roymejia2217/RFirewall/releases).
 
 ### Requirements
 
-Firewall mutations require Windows administrator privileges. JameFirewall
+Firewall mutations require Windows administrator privileges. RFirewall
 requests elevation through UAC when necessary and uses native Windows firewall
 interfaces for rule management.
 
@@ -47,12 +47,12 @@ interfaces for rule management.
 Launch the application from the synchronized source environment:
 
 ```sh
-uv run jame-firewall
+uv run rfirewall
 ```
 
 Use the desktop interface to configure software directories, discover installed
 paths, inspect the current managed-rule state, block detected executables, or
-remove rules previously created by JameFirewall. Blocking creates both inbound
+remove rules previously created by RFirewall. Blocking creates both inbound
 and outbound rules for each selected executable.
 
 Settings edits, including automatic discovery, remain a draft until **Save**.
@@ -61,13 +61,13 @@ and leaves the dialog open for retry. **Cancel** discards the draft. An empty
 directory list is preserved as an intentional setting.
 
 On Windows, production configuration is shared at the system's ProgramData known
-folder under `JameFirewall/jamefirewall_config.json`, normally
-`C:\ProgramData\JameFirewall\jamefirewall_config.json`. Windows resolves this
+folder under `RFirewall/rfirewall_config.json`, normally
+`C:\ProgramData\RFirewall\rfirewall_config.json`. Windows resolves this
 location independently of the process's `ProgramData` environment variable.
 The folder and file have protected permissions for administrators and SYSTEM.
 Unexpected ownership, permissions, or storage links prevent startup.
 
-On first use, an existing `jamefirewall_config.json` beside the executable (or in
+On first use, an existing `rfirewall_config.json` beside the executable (or in
 the source tree when running from source) is validated and copied into protected
 storage. The original is retained. Once protected configuration exists, it takes
 precedence over the legacy copy, even if the protected copy is invalid.
@@ -82,10 +82,10 @@ legacy copy or defaults. Verify unexpected permissions before replacing storage.
 Saving flushes a temporary file in the same folder before replacing the current
 file. This preserves the previous file on failures before replacement; it does
 not guarantee recovery from storage-device failure or power loss. A terminated
-process can leave a `.jamefirewall-*.tmp` file that is never loaded as configuration.
+process can leave a `.rfirewall-*.tmp` file that is never loaded as configuration.
 
 Managed rules use a stable native identity for each normalized Windows program path
-and traffic direction, plus a dedicated `JameFirewall.v1` group. Repeating a block
+and traffic direction, plus a dedicated `RFirewall.v1` group. Repeating a block
 operation repairs incomplete or disabled managed rules. The result is checked
 against the observed firewall inventory after the operation.
 Inventory queries select requested native identity prefixes and legacy display-name
@@ -123,14 +123,14 @@ a blocked OS call can exceed the deadline. Reparse checks do not provide an atom
 security boundary against another process replacing directories during enumeration.
 Use stable, trusted local software folders for the elevated application.
 
-Rules from older versions (`<program> jame-block` or `<program> adobe-block`) are
+Rules from older versions (`<program> r-block` or `<program> adobe-block`) are
 reported as pending review and retained when deactivating. Their display names do
 not establish ownership. Review their program paths and remove them explicitly in
 Windows Defender Firewall if they are no longer wanted; do not delete other rules
 based solely on matching text. Deactivation removes only verified rules in the new
 managed namespace and reports individual rules rather than unique display names.
 
-Only one JameFirewall instance can operate on a Windows computer, across user
+Only one RFirewall instance can operate on a Windows computer, across user
 sessions and installations. A second launch shows a notice without loading
 configuration or opening another control window. Administrator elevation happens
 before exclusive ownership is acquired; declining elevation ends startup.
@@ -181,16 +181,16 @@ a bounded recent history; older or excessive messages may be omitted.
 
 ## Architecture
 
-JameFirewall follows a Ports and Adapters architecture with explicit separation
+RFirewall follows a Ports and Adapters architecture with explicit separation
 between domain logic, operating-system integration, persistence, and the
 Windows desktop presentation layer.
 
-- `src/jame_firewall/core/` contains entities, ports, and application use cases.
-- `src/jame_firewall/infrastructure/` implements Windows Firewall, Registry,
+- `src/rfirewall/core/` contains entities, ports, and application use cases.
+- `src/rfirewall/infrastructure/` implements Windows Firewall, Registry,
   filesystem, process, UAC, and persistence adapters.
-- `src/jame_firewall/presentation/` contains the Tkinter/ttkbootstrap desktop
+- `src/rfirewall/presentation/` contains the Tkinter/ttkbootstrap desktop
   interface and thread-safe UI dispatching.
-- `src/jame_firewall/infrastructure/container.py` is the production composition
+- `src/rfirewall/infrastructure/container.py` is the production composition
   root that wires ports to adapters.
 
 ## Development
@@ -217,7 +217,7 @@ Release Please owns version proposals, tags, and GitHub Releases. Verified
 Windows executables are published only after the repository release workflow
 completes its native Windows preflight and artifact validation.
 
-See [GitHub Releases](https://github.com/roymejia2217/JameFirewall/releases)
+See [GitHub Releases](https://github.com/roymejia2217/RFirewall/releases)
 for published versions.
 
 ## Contributing
@@ -226,12 +226,12 @@ Pull requests must follow the governed contribution process documented in
 [CONTRIBUTING.md](CONTRIBUTING.md). Repository rulesets and the required
 `PR Governance` and `Required CI` checks are the merge authority.
 
-Use [GitHub Issues](https://github.com/roymejia2217/JameFirewall/issues) for
+Use [GitHub Issues](https://github.com/roymejia2217/RFirewall/issues) for
 defect reports and project questions.
 
 ## License
 
-JameFirewall is licensed under the GNU General Public License version 3 or any
+RFirewall is licensed under the GNU General Public License version 3 or any
 later version (`GPL-3.0-or-later`).
 
 Copyright © 2026 Roy Mejía. See [LICENSE](LICENSE).

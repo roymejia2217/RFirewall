@@ -6,9 +6,9 @@ from unittest.mock import MagicMock
 from tests.fakes.fake_firewall import InMemoryFirewallAdapter
 from tests.fakes.fake_uac import FakeUACAdapter
 
-from jame_firewall.core.entities import RuleDirection, ScanResult, SystemStatus
-from jame_firewall.core.rule_identity import managed_rule_name
-from jame_firewall.core.use_cases.audit_status import AuditFirewallStatusUseCase
+from rfirewall.core.entities import RuleDirection, ScanResult, SystemStatus
+from rfirewall.core.rule_identity import managed_rule_name
+from rfirewall.core.use_cases.audit_status import AuditFirewallStatusUseCase
 
 
 def test_audit_status_reports_protected_when_rules_exist(
@@ -25,7 +25,7 @@ def test_audit_status_reports_protected_when_rules_exist(
         ),
         firewall=fake_firewall,
         uac=fake_uac,
-        primary_suffix="jame-block",
+        primary_suffix="r-block",
         legacy_suffixes=["adobe-block"],
     )
 
@@ -45,7 +45,7 @@ def test_audit_status_reports_unprotected_when_no_rules(
         ),
         firewall=fake_firewall,
         uac=fake_uac,
-        primary_suffix="jame-block",
+        primary_suffix="r-block",
         legacy_suffixes=["adobe-block"],
     )
 
@@ -66,7 +66,7 @@ def test_audit_status_reports_no_admin(
         ),
         firewall=fake_firewall,
         uac=fake_uac,
-        primary_suffix="jame-block",
+        primary_suffix="r-block",
         legacy_suffixes=["adobe-block"],
     )
 

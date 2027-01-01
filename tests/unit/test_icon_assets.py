@@ -4,7 +4,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from jame_firewall.presentation import constants as C
+from rfirewall.presentation import constants as C
 
 EXPECTED_ICON_SIZES = {
     (16, 16),

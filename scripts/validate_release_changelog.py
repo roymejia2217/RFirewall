@@ -142,7 +142,7 @@ This project follows Semantic Versioning 2.0.0.
     else:
         raise AssertionError("out-of-order changelog categories were accepted")
 
-    with tempfile.TemporaryDirectory(prefix="jamefirewall-changelog-") as temp:
+    with tempfile.TemporaryDirectory(prefix="rfirewall-changelog-") as temp:
         directory = Path(temp)
         (directory / ".gitkeep").write_text("", encoding="utf-8")
         (directory / "towncrier-template.md").write_text("", encoding="utf-8")

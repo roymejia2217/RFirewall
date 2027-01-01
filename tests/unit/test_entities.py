@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from jame_firewall.core.entities import (
+from rfirewall.core.entities import (
     BlockSummary,
     ExecutableTarget,
     FirewallRule,
@@ -18,11 +18,11 @@ from jame_firewall.core.entities import (
 
 def test_firewall_rule_immutability() -> None:
     rule = FirewallRule(
-        name="photoshop jame-block",
+        name="photoshop r-block",
         program_path=Path("C:/app/photoshop.exe"),
         direction=RuleDirection.OUT,
     )
-    assert rule.name == "photoshop jame-block"
+    assert rule.name == "photoshop r-block"
     assert rule.direction == RuleDirection.OUT
     assert rule.action == "block"
 

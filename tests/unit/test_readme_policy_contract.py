@@ -53,8 +53,8 @@ def test_quality_job_enforces_readme_policy_fail_closed() -> None:
         "docker.io/library/node:24.14.1-bookworm-slim@"
         "sha256:b506e7321f176aae77317f99d67a24b272c1f09f1d10f1761f2773447d8da26c" in quality
     )
-    assert '--volume "$PWD:/JameFirewall"' in quality
-    assert "--workdir /JameFirewall" in quality
+    assert '--volume "$PWD:/RFirewall"' in quality
+    assert "--workdir /RFirewall" in quality
     assert "NPM_CONFIG_IGNORE_SCRIPTS=true npm ci" in quality
     assert (
         "ci/readme-policy/node_modules/.bin/remark README.md --frail "
@@ -64,7 +64,7 @@ def test_quality_job_enforces_readme_policy_fail_closed() -> None:
         "lycheeverse/lychee:0.24.2@"
         "sha256:e2d19e57cf6ab037026f20b8e449a1f30d9d7f81eef4194763aab2eab20bd28d" in quality
     )
-    assert '--volume "$PWD:/JameFirewall:ro"' in quality
+    assert '--volume "$PWD:/RFirewall:ro"' in quality
     assert "--no-progress --root-dir . README.md" in quality
     assert "|| true" not in quality
     assert "continue-on-error" not in quality
@@ -74,7 +74,7 @@ def test_readme_has_canonical_english_structure() -> None:
     readme = README.read_text(encoding="utf-8")
     headings = re.findall(r"(?m)^## ([^\n]+)$", readme)
 
-    assert readme.startswith("# JameFirewall\n")
+    assert readme.startswith("# RFirewall\n")
 
     expected = [
         "Table of Contents",

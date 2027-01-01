@@ -7,15 +7,15 @@ from pathlib import Path
 
 import pytest
 
-from jame_firewall.core.entities import ProcessResult, RuleDirection, SystemStatus
-from jame_firewall.core.rule_identity import managed_rule_name
-from jame_firewall.core.use_cases.audit_status import AuditFirewallStatusUseCase
-from jame_firewall.core.use_cases.block_executables import BlockExecutablesUseCase
-from jame_firewall.core.use_cases.unblock_rules import UnblockRulesUseCase
-from jame_firewall.infrastructure.firewall.netsh_adapter import WindowsNetshAdapter
-from jame_firewall.infrastructure.os.filesystem import OSFileSystemAdapter
-from jame_firewall.infrastructure.os.process_runner import SystemProcessRunner
-from jame_firewall.infrastructure.os.uac_manager import WindowsUACAdapter
+from rfirewall.core.entities import ProcessResult, RuleDirection, SystemStatus
+from rfirewall.core.rule_identity import managed_rule_name
+from rfirewall.core.use_cases.audit_status import AuditFirewallStatusUseCase
+from rfirewall.core.use_cases.block_executables import BlockExecutablesUseCase
+from rfirewall.core.use_cases.unblock_rules import UnblockRulesUseCase
+from rfirewall.infrastructure.firewall.netsh_adapter import WindowsNetshAdapter
+from rfirewall.infrastructure.os.filesystem import OSFileSystemAdapter
+from rfirewall.infrastructure.os.process_runner import SystemProcessRunner
+from rfirewall.infrastructure.os.uac_manager import WindowsUACAdapter
 
 pytestmark = [
     pytest.mark.windows_only,
@@ -39,14 +39,14 @@ def test_real_windows_firewall_block_audit_unblock_round_trip(tmp_path: Path) ->
     assert uac.is_admin(), "windows-native CI must run with administrative privileges"
 
     source_exe = Path(sys.executable)
-    probe_exe = tmp_path / "jame-ci-probe.exe"
+    probe_exe = tmp_path / "r-ci-probe.exe"
     shutil.copy2(source_exe, probe_exe)
     for directory in ("A", "B"):
         target = tmp_path / directory / "helper.exe"
         target.parent.mkdir()
         shutil.copy2(source_exe, target)
 
-    suffix = f"jame-ci-{uuid.uuid4().hex[:12]}"
+    suffix = f"r-ci-{uuid.uuid4().hex[:12]}"
     runner = NativeProbeRunner()
     firewall = WindowsNetshAdapter(runner=runner)
     scanner = OSFileSystemAdapter()

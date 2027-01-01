@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "jame-firewall"
+name = "rfirewall"
 version = "0.3.3"
 description = "Windows desktop application for managing application-specific Windows Defender Firewall rules."
 readme = "README.md"
@@ -32,10 +32,10 @@ dev = [
 ]
 
 [project.scripts]
-jame-firewall = "jame_firewall.__main__:main"
+rfirewall = "rfirewall.__main__:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/jame_firewall"]
+packages = ["src/rfirewall"]
 
 # --- RUFF CONFIGURATION ---
 [tool.ruff]
@@ -89,7 +89,7 @@ warn_unused_ignores = true
 show_error_codes = true
 
 [[tool.mypy.overrides]]
-module = "jame_firewall.presentation.*"
+module = "rfirewall.presentation.*"
 disallow_untyped_calls = false
 
 [[tool.mypy.overrides]]
@@ -117,10 +117,10 @@ markers = [
 
 [tool.coverage.run]
 branch = true
-source = ["src/jame_firewall"]
+source = ["src/rfirewall"]
 omit = [
-    "src/jame_firewall/presentation/app.py",
-    "src/jame_firewall/__main__.py",
+    "src/rfirewall/presentation/app.py",
+    "src/rfirewall/__main__.py",
 ]
 
 # --- COMMITIZEN CONFIGURATION (CONVENTIONAL COMMITS 1.0.0) ---
@@ -131,21 +131,21 @@ tag_format = "v$version"
 version_scheme = "semver2"
 version_files = [
     "pyproject.toml:version",
-    "src/jame_firewall/__init__.py:__version__",
+    "src/rfirewall/__init__.py:__version__",
     ".release-please-manifest.json:."
 ]
 
 
 # --- CHANGELOG GOVERNANCE (TOWNCRIER + KEEP A CHANGELOG) ---
 [tool.towncrier]
-package = "jame_firewall"
+package = "rfirewall"
 package_dir = "src"
 directory = "changelog.d"
 filename = "CHANGELOG.md"
 template = "changelog.d/towncrier-template.md"
 start_string = "<!-- towncrier release notes start -->\n"
-title_format = "## [{version}](https://github.com/roymejia2217/JameFirewall/releases/tag/v{version}) - {project_date}"
-issue_format = "[#{issue}](https://github.com/roymejia2217/JameFirewall/issues/{issue})"
+title_format = "## [{version}](https://github.com/roymejia2217/RFirewall/releases/tag/v{version}) - {project_date}"
+issue_format = "[#{issue}](https://github.com/roymejia2217/RFirewall/issues/{issue})"
 underlines = ["", "", ""]
 wrap = 100
 

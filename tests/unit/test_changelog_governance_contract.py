@@ -39,7 +39,7 @@ def test_towncrier_is_pinned_and_owns_keep_a_changelog_rendering() -> None:
     towncrier = cast(dict[str, Any], project["tool"]["towncrier"])
 
     assert f"towncrier=={TOWNCRIER_VERSION}" in dev
-    assert towncrier["package"] == "jame_firewall"
+    assert towncrier["package"] == "rfirewall"
     assert towncrier["package_dir"] == "src"
     assert towncrier["directory"] == "changelog.d"
     assert towncrier["filename"] == "CHANGELOG.md"

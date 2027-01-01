@@ -6,10 +6,10 @@ import pytest
 from tests.fakes.fake_firewall import InMemoryFirewallAdapter
 from tests.fakes.fake_uac import FakeUACAdapter
 
-from jame_firewall.core.entities import RuleDirection
-from jame_firewall.core.exceptions import PrivilegesRequiredError
-from jame_firewall.core.rule_identity import managed_rule_name
-from jame_firewall.core.use_cases.unblock_rules import UnblockRulesUseCase
+from rfirewall.core.entities import RuleDirection
+from rfirewall.core.exceptions import PrivilegesRequiredError
+from rfirewall.core.rule_identity import managed_rule_name
+from rfirewall.core.use_cases.unblock_rules import UnblockRulesUseCase
 
 
 def test_unblock_rules_removes_owned_and_retains_legacy(
@@ -28,7 +28,7 @@ def test_unblock_rules_removes_owned_and_retains_legacy(
     use_case = UnblockRulesUseCase(
         firewall=fake_firewall,
         uac=fake_uac,
-        primary_suffix="jame-block",
+        primary_suffix="r-block",
         legacy_suffixes=["adobe-block"],
         on_progress=lambda msg, lvl: events.append((msg, lvl)),
     )

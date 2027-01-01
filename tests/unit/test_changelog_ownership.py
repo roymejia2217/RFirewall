@@ -13,8 +13,8 @@ def _common() -> dict[str, str]:
         "pr_title": "fix(core): ordinary change",
         "pr_author": "roymejia2217",
         "head_branch": "fix/ordinary-change",
-        "head_repository": "roymejia2217/JameFirewall",
-        "repository": "roymejia2217/JameFirewall",
+        "head_repository": "roymejia2217/RFirewall",
+        "repository": "roymejia2217/RFirewall",
     }
 
 
@@ -64,7 +64,7 @@ def test_release_please_must_not_modify_changelog(
     kwargs.update(
         {
             "pr_title": "chore(main): release 0.3.0",
-            "pr_author": "jamefirewall-release-roymejia2217[bot]",
+            "pr_author": "rfirewall-release-roymejia2217[bot]",
             "head_branch": ownership.RELEASE_BRANCH,
         }
     )

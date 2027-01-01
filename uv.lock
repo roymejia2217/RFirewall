@@ -462,7 +462,7 @@ wheels = [
 ]
 
 [[package]]
-name = "jame-firewall"
+name = "rfirewall"
 version = "0.3.0"
 source = { editable = "." }
 dependencies = [

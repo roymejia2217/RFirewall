@@ -13,7 +13,7 @@ PR_WORKFLOW = ROOT / ".github/workflows/pr-audit-gate.yml"
 CI_WORKFLOW = ROOT / ".github/workflows/ci.yml"
 VERIFY_GATE = ROOT / "verify_gate.sh"
 
-RELEASE_BRANCH = "release-please--branches--main--components--JameFirewall"
+RELEASE_BRANCH = "release-please--branches--main--components--RFirewall"
 
 
 def test_release_please_parser_version_matches_action_runtime() -> None:
@@ -41,7 +41,7 @@ def test_pr_governance_routes_release_body_to_upstream_adapter() -> None:
 
     assert "Validate standard pull request description" in workflow
     assert "Validate Release Please pull request body" in workflow
-    assert "jamefirewall-release-roymejia2217[bot]" in workflow
+    assert "rfirewall-release-roymejia2217[bot]" in workflow
     assert "github-actions[bot]" not in workflow
     assert RELEASE_BRANCH in workflow
     assert "node scripts/validate_release_please_pr.cjs" in workflow
@@ -55,7 +55,7 @@ def test_ci_does_not_apply_human_body_template_to_release_please_pr() -> None:
     step = workflow.split("- name: Validate current pull request description", maxsplit=1)[1]
     step = step.split("- name: Validate formatting and lint", maxsplit=1)[0]
 
-    assert "jamefirewall-release-roymejia2217[bot]" in step
+    assert "rfirewall-release-roymejia2217[bot]" in step
     assert RELEASE_BRANCH in step
     assert "!=" in step or "!(" in step
 

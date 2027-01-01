@@ -10,10 +10,10 @@ from threading import Thread
 
 import pytest
 
-from jame_firewall.core import entities
-from jame_firewall.core.cancellation import CancellationToken
-from jame_firewall.core.exceptions import OperationCancelledError
-from jame_firewall.infrastructure.os.process_runner import SystemProcessRunner
+from rfirewall.core import entities
+from rfirewall.core.cancellation import CancellationToken
+from rfirewall.core.exceptions import OperationCancelledError
+from rfirewall.infrastructure.os.process_runner import SystemProcessRunner
 
 
 def process_is_alive(pid: int) -> bool:

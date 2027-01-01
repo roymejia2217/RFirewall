@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from jame_firewall.infrastructure.os.registry_scanner import WindowsRegistryAdapter
+from rfirewall.infrastructure.os.registry_scanner import WindowsRegistryAdapter
 
 
 def test_registry_scanner_discovers_standard_roots(
@@ -29,8 +29,8 @@ def test_registry_scanner_queries_winreg(monkeypatch: pytest.MonkeyPatch) -> Non
 
 
 def test_discovery_checks_shutdown_cancellation() -> None:
-    from jame_firewall.core.cancellation import CancellationToken
-    from jame_firewall.core.exceptions import OperationCancelledError
+    from rfirewall.core.cancellation import CancellationToken
+    from rfirewall.core.exceptions import OperationCancelledError
 
     token = CancellationToken()
     token.cancel()
@@ -39,7 +39,7 @@ def test_discovery_checks_shutdown_cancellation() -> None:
 
 
 def test_discovery_reports_deadline_instead_of_partial_success() -> None:
-    from jame_firewall.infrastructure.os.registry_scanner import DiscoveryError
+    from rfirewall.infrastructure.os.registry_scanner import DiscoveryError
 
     ticks = iter([0.0, 31.0])
     with pytest.raises(DiscoveryError, match="duración"):
@@ -61,7 +61,7 @@ def test_registry_limit_refuses_partial_result(monkeypatch: pytest.MonkeyPatch) 
     import sys
     from unittest.mock import MagicMock
 
-    from jame_firewall.infrastructure.os.registry_scanner import DiscoveryError
+    from rfirewall.infrastructure.os.registry_scanner import DiscoveryError
 
     registry = MagicMock()
     registry.QueryInfoKey.return_value = (4097, 0, 0)
@@ -74,7 +74,7 @@ def test_denied_registry_is_reported(monkeypatch: pytest.MonkeyPatch) -> None:
     import sys
     from unittest.mock import MagicMock
 
-    from jame_firewall.infrastructure.os.registry_scanner import DiscoveryError
+    from rfirewall.infrastructure.os.registry_scanner import DiscoveryError
 
     registry = MagicMock()
     registry.OpenKey.side_effect = PermissionError("denied")

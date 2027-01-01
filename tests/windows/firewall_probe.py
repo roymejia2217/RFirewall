@@ -8,12 +8,12 @@ from collections.abc import Collection, Iterable
 from pathlib import PurePath
 from typing import TypedDict, cast
 
-from jame_firewall.core.entities import RuleDirection
-from jame_firewall.core.rule_identity import managed_rule_name
+from rfirewall.core.entities import RuleDirection
+from rfirewall.core.rule_identity import managed_rule_name
 
 
 class FirewallRuleSnapshot(TypedDict):
-    """Native firewall rule state relevant to the JameFirewall system contract."""
+    """Native firewall rule state relevant to the RFirewall system contract."""
 
     DisplayName: str
     Direction: str
@@ -24,9 +24,9 @@ class FirewallRuleSnapshot(TypedDict):
 
 def managed_rule_names(
     programs: Iterable[PurePath],
-    suffix: str = "jame-block",
+    suffix: str = "r-block",
 ) -> tuple[str, ...]:
-    """Derive the exact display names JameFirewall creates for executable paths."""
+    """Derive the exact display names RFirewall creates for executable paths."""
     names = {
         managed_rule_name(program, direction, suffix)
         for program in programs
@@ -75,7 +75,7 @@ def probe_firewall_rules(
     *,
     timeout_seconds: float = 30.0,
 ) -> list[FirewallRuleSnapshot]:
-    """Read exact JameFirewall rules through the native Windows NetSecurity API."""
+    """Read exact RFirewall rules through the native Windows NetSecurity API."""
     if not rule_names:
         return []
 

@@ -1,6 +1,6 @@
 # Repository governance
 
-JameFirewall treats GitHub repository settings as the authoritative merge boundary. Checked-in
+RFirewall treats GitHub repository settings as the authoritative merge boundary. Checked-in
 workflows and this document define the expected profile, but they do not replace an active GitHub
 ruleset.
 
@@ -68,7 +68,7 @@ other agent or human branches.
 
 ## Pull request metadata policy
 
-JameFirewall does not treat its PR-body shape as a universal industry specification. No such
+RFirewall does not treat its PR-body shape as a universal industry specification. No such
 specification exists. The policy is a narrow repository contract derived from documented external
 practice:
 
@@ -95,11 +95,11 @@ mutation authority is supplied instead by a dedicated GitHub App installation to
 `actions/create-github-app-token` pinned by commit SHA. The action is intentionally invoked
 without `owner` or `repositories`, which scopes the installation token to the current repository.
 Its requested permissions are `contents: write`, `workflows: write`, `issues: write`, and
-`pull-requests: write`; the App itself must be installed only on JameFirewall with the same
+`pull-requests: write`; the App itself must be installed only on RFirewall with the same
 repository permissions.
 
-The App Client ID is supplied through `JAMEFIREWALL_RELEASE_APP_CLIENT_ID` as a repository
-variable and its private key through `JAMEFIREWALL_RELEASE_APP_PRIVATE_KEY` as a repository
+The App Client ID is supplied through `RFIREWALL_RELEASE_APP_CLIENT_ID` as a repository
+variable and its private key through `RFIREWALL_RELEASE_APP_PRIVATE_KEY` as a repository
 secret. Release Please consumes only the ephemeral installation token. The token action retains
 its default post-job revocation behavior and there is no fallback to `GITHUB_TOKEN` if App
 credentials are missing. Release Please remains configured with `force-tag-creation: true`, so
@@ -115,7 +115,7 @@ fails closed when the description contract is not satisfied.
 
 `PR Governance` runs from the trusted base revision through `pull_request_target`. It never
 checks out pull-request head content. The workflow rejects pull requests whose head repository is
-not the JameFirewall repository itself.
+not the RFirewall repository itself.
 
 That policy means public forks may inspect and fork the source, but only branches created by actors
 with push access to this repository are candidates for the automated merge path.

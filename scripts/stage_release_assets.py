@@ -43,14 +43,14 @@ def stage(candidate_root: Path, expected_sha256: str, release_version: str) -> P
     if not VERSION_RE.fullmatch(release_version):
         raise StagingError("release version must be canonical SemVer")
 
-    source = candidate_root / "dist" / "JameFirewall.exe"
-    manifest = candidate_root / "dist" / "JameFirewall.exe.sha256"
+    source = candidate_root / "dist" / "RFirewall.exe"
+    manifest = candidate_root / "dist" / "RFirewall.exe.sha256"
     if not source.is_file():
-        raise StagingError("missing verified candidate: dist/JameFirewall.exe")
+        raise StagingError("missing verified candidate: dist/RFirewall.exe")
 
     declared, declared_name = _parse_declared_hash(manifest)
-    if declared_name != "JameFirewall.exe":
-        raise StagingError("checksum manifest filename is not JameFirewall.exe")
+    if declared_name != "RFirewall.exe":
+        raise StagingError("checksum manifest filename is not RFirewall.exe")
     if declared != expected:
         raise StagingError("SHA-256 mismatch: checksum manifest differs from preflight")
 
@@ -58,7 +58,7 @@ def stage(candidate_root: Path, expected_sha256: str, release_version: str) -> P
     if actual != expected:
         raise StagingError(f"SHA-256 mismatch: expected {expected}, got {actual}")
 
-    canonical_name = f"JameFirewall-v{release_version}-windows-x64.exe"
+    canonical_name = f"RFirewall-v{release_version}-windows-x64.exe"
     canonical = candidate_root / canonical_name
     checksum = candidate_root / f"{canonical_name}.sha256"
     if canonical.exists() or checksum.exists():

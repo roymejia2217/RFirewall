@@ -12,16 +12,16 @@ from typing import Any
 import psutil
 import pytest
 
-from jame_firewall.core.entities import FirewallRule, RuleDirection, SystemStatus
-from jame_firewall.core.exceptions import FirewallExecutionError
-from jame_firewall.core.rule_identity import is_managed_rule, managed_rule_name, program_key
-from jame_firewall.core.use_cases.audit_status import AuditFirewallStatusUseCase
-from jame_firewall.core.use_cases.unblock_rules import UnblockRulesUseCase
-from jame_firewall.infrastructure.firewall._inventory import _INVENTORY_SCRIPT
-from jame_firewall.infrastructure.firewall.netsh_adapter import WindowsNetshAdapter
-from jame_firewall.infrastructure.os.filesystem import OSFileSystemAdapter
-from jame_firewall.infrastructure.os.process_runner import SystemProcessRunner
-from jame_firewall.infrastructure.os.uac_manager import WindowsUACAdapter
+from rfirewall.core.entities import FirewallRule, RuleDirection, SystemStatus
+from rfirewall.core.exceptions import FirewallExecutionError
+from rfirewall.core.rule_identity import is_managed_rule, managed_rule_name, program_key
+from rfirewall.core.use_cases.audit_status import AuditFirewallStatusUseCase
+from rfirewall.core.use_cases.unblock_rules import UnblockRulesUseCase
+from rfirewall.infrastructure.firewall._inventory import _INVENTORY_SCRIPT
+from rfirewall.infrastructure.firewall.netsh_adapter import WindowsNetshAdapter
+from rfirewall.infrastructure.os.filesystem import OSFileSystemAdapter
+from rfirewall.infrastructure.os.process_runner import SystemProcessRunner
+from rfirewall.infrastructure.os.uac_manager import WindowsUACAdapter
 
 pytestmark = [
     pytest.mark.windows_only,
@@ -34,14 +34,14 @@ def test_scoped_inventory_with_unrelated_rules_and_legacy_collision(
     record_testsuite_property: Callable[[str, object], None],
 ) -> None:
     assert WindowsUACAdapter().is_admin()
-    suffix = "jame-inv-" + uuid.uuid4().hex[:12]
+    suffix = "r-inv-" + uuid.uuid4().hex[:12]
     fixture_group = "fixture-" + suffix
     path = tmp_path / "O'Brien_á.exe"
     shutil.copy2(sys.executable, path)
     escaped_path = str(path).replace("'", "''")
     runner = SystemProcessRunner()
     firewall = WindowsNetshAdapter(runner)
-    from jame_firewall.core.rule_identity import MANAGED_GROUP, managed_rule_name
+    from rfirewall.core.rule_identity import MANAGED_GROUP, managed_rule_name
 
     owned = [
         FirewallRule(managed_rule_name(path, d, suffix), path, d, group=MANAGED_GROUP)
@@ -140,7 +140,7 @@ def test_native_inventory_rejects_ambiguous_or_failed_provider_queries_before_fi
         + provider
         + " }; function Get-NetFirewallApplicationFilter { throw 'EXPENSIVE_FILTER_WAS_REACHED' }; "
     )
-    scope = "$group = 'fixture'; $suffixes = @('jame'); "
+    scope = "$group = 'fixture'; $suffixes = @('r'); "
     with pytest.raises(FirewallExecutionError) as exc:
         code, _, stderr = firewall._run(mock + scope + _INVENTORY_SCRIPT)
         if code:
@@ -158,8 +158,8 @@ def test_native_inventory_rejects_ambiguous_or_failed_provider_queries_before_fi
 @pytest.mark.parametrize(
     ("parameter", "value", "property"),
     [
-        ("-Group", "absent-jame-group-", "RuleGroup"),
-        ("-Name", "absent-jame-name-", "InstanceID"),
+        ("-Group", "absent-r-group-", "RuleGroup"),
+        ("-Name", "absent-r-name-", "InstanceID"),
     ],
 )
 def test_native_empty_selector_uses_cim_property_identity(
@@ -193,7 +193,7 @@ def test_inventory_load_with_realistic_large_rule_set_is_complete_and_effective(
 ) -> None:
     """Measure production refresh above the rule count observed on a real Adobe workstation."""
     assert WindowsUACAdapter().is_admin()
-    suffix = "jame-load-" + uuid.uuid4().hex[:12]
+    suffix = "r-load-" + uuid.uuid4().hex[:12]
     program_count = 132
     programs = [tmp_path / f"program-{index:03d}.exe" for index in range(program_count)]
     for program in programs:
@@ -224,7 +224,7 @@ def test_inventory_load_with_realistic_large_rule_set_is_complete_and_effective(
             + payload_literal
             + "' -Raw | ConvertFrom-Json; foreach ($item in $items) { "
             + "New-NetFirewallRule -PolicyStore PersistentStore -Name $item.Name "
-            + "-DisplayName $item.Name -Group 'JameFirewall.v1' -Program $item.Program "
+            + "-DisplayName $item.Name -Group 'RFirewall.v1' -Program $item.Program "
             + "-Direction $item.Direction -Action Block -Enabled True -Profile Any "
             + "-Protocol Any -LocalAddress Any -RemoteAddress Any -InterfaceType Any "
             + "-Service Any | Out-Null }"

@@ -8,9 +8,9 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from jame_firewall.core import entities
-from jame_firewall.infrastructure.os import process_runner as module
-from jame_firewall.infrastructure.os.process_runner import SystemProcessRunner
+from rfirewall.core import entities
+from rfirewall.infrastructure.os import process_runner as module
+from rfirewall.infrastructure.os.process_runner import SystemProcessRunner
 
 
 def test_process_runner_executes_parameterized_args_without_shell_expansion() -> None:

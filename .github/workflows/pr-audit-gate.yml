@@ -48,10 +48,10 @@ jobs:
         run: uv sync --frozen --all-extras --python 3.11
       - name: Set up Node.js 24 for Release Please body validation
         if: >-
-          github.event.pull_request.user.login == 'jamefirewall-release-roymejia2217[bot]' &&
+          github.event.pull_request.user.login == 'rfirewall-release-roymejia2217[bot]' &&
           github.event.pull_request.head.repo.full_name == github.repository &&
           github.event.pull_request.head.ref ==
-            'release-please--branches--main--components--JameFirewall'
+            'release-please--branches--main--components--RFirewall'
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
@@ -59,19 +59,19 @@ jobs:
 
       - name: Install pinned Release Please parser
         if: >-
-          github.event.pull_request.user.login == 'jamefirewall-release-roymejia2217[bot]' &&
+          github.event.pull_request.user.login == 'rfirewall-release-roymejia2217[bot]' &&
           github.event.pull_request.head.repo.full_name == github.repository &&
           github.event.pull_request.head.ref ==
-            'release-please--branches--main--components--JameFirewall'
+            'release-please--branches--main--components--RFirewall'
         run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Validate standard Conventional Commits pull request title
         if: >-
           !(
-            github.event.pull_request.user.login == 'jamefirewall-release-roymejia2217[bot]' &&
+            github.event.pull_request.user.login == 'rfirewall-release-roymejia2217[bot]' &&
             github.event.pull_request.head.repo.full_name == github.repository &&
             github.event.pull_request.head.ref ==
-              'release-please--branches--main--components--JameFirewall'
+              'release-please--branches--main--components--RFirewall'
           )
         uses: amannn/action-semantic-pull-request@48f256284bd46cdaab1048c3721360e808335d50 # v6.1.1
         env:
@@ -104,10 +104,10 @@ jobs:
 
       - name: Validate Release Please pull request title
         if: >-
-          github.event.pull_request.user.login == 'jamefirewall-release-roymejia2217[bot]' &&
+          github.event.pull_request.user.login == 'rfirewall-release-roymejia2217[bot]' &&
           github.event.pull_request.head.repo.full_name == github.repository &&
           github.event.pull_request.head.ref ==
-            'release-please--branches--main--components--JameFirewall'
+            'release-please--branches--main--components--RFirewall'
         uses: amannn/action-semantic-pull-request@48f256284bd46cdaab1048c3721360e808335d50 # v6.1.1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -123,10 +123,10 @@ jobs:
       - name: Validate standard pull request description
         if: >-
           !(
-            github.event.pull_request.user.login == 'jamefirewall-release-roymejia2217[bot]' &&
+            github.event.pull_request.user.login == 'rfirewall-release-roymejia2217[bot]' &&
             github.event.pull_request.head.repo.full_name == github.repository &&
             github.event.pull_request.head.ref ==
-              'release-please--branches--main--components--JameFirewall'
+              'release-please--branches--main--components--RFirewall'
           )
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
@@ -136,10 +136,10 @@ jobs:
 
       - name: Validate Release Please pull request body
         if: >-
-          github.event.pull_request.user.login == 'jamefirewall-release-roymejia2217[bot]' &&
+          github.event.pull_request.user.login == 'rfirewall-release-roymejia2217[bot]' &&
           github.event.pull_request.head.repo.full_name == github.repository &&
           github.event.pull_request.head.ref ==
-            'release-please--branches--main--components--JameFirewall'
+            'release-please--branches--main--components--RFirewall'
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
           PR_TITLE: ${{ github.event.pull_request.title }}

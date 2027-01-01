@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from jame_firewall.core.exceptions import ConfigStorageError
-from jame_firewall.infrastructure.persistence.json_config import JsonConfigAdapter
+from rfirewall.core.exceptions import ConfigStorageError
+from rfirewall.infrastructure.persistence.json_config import JsonConfigAdapter
 
 
 def test_json_config_sanitizes_and_expands(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

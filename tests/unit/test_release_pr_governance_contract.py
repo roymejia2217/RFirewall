@@ -7,13 +7,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github/workflows/pr-audit-gate.yml"
 ACTION_PIN = "amannn/action-semantic-pull-request@48f256284bd46cdaab1048c3721360e808335d50"
-RELEASE_BRANCH = "release-please--branches--main--components--JameFirewall"
+RELEASE_BRANCH = "release-please--branches--main--components--RFirewall"
 
 
 def test_release_pr_identity_is_closed_over_bot_repo_and_branch() -> None:
     workflow = WORKFLOW.read_text(encoding="utf-8")
 
-    assert "jamefirewall-release-roymejia2217[bot]" in workflow
+    assert "rfirewall-release-roymejia2217[bot]" in workflow
     assert "github-actions[bot]" not in workflow
     assert "github.event.pull_request.head.repo.full_name == github.repository" in workflow
     assert RELEASE_BRANCH in workflow
