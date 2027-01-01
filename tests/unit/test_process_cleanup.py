@@ -8,8 +8,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from jame_firewall.infrastructure.os._process_io import PosixProcess
-from jame_firewall.infrastructure.os._win32_process import Win32Process
+from rfirewall.infrastructure.os._process_io import PosixProcess
+from rfirewall.infrastructure.os._win32_process import Win32Process
 
 
 def test_windows_close_does_not_restart_failed_cleanup_budget(

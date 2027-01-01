@@ -1,7 +1,7 @@
 {
-  "name": "jame-firewall-development-tools",
+  "name": "rfirewall-development-tools",
   "private": true,
-  "description": "Repository development tooling for JameFirewall",
+  "description": "Repository development tooling for RFirewall",
   "scripts": {
     "test:commitlint": "bash scripts/test-commitlint.sh",
     "test:release-please-body": "node scripts/validate_release_please_pr.cjs --self-test"

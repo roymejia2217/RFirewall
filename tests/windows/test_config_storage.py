@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from jame_firewall.core.exceptions import ConfigStorageError
-from jame_firewall.infrastructure.persistence.json_config import JsonConfigAdapter
-from jame_firewall.infrastructure.persistence.windows_security import WindowsConfigSecurity
+from rfirewall.core.exceptions import ConfigStorageError
+from rfirewall.infrastructure.persistence.json_config import JsonConfigAdapter
+from rfirewall.infrastructure.persistence.windows_security import WindowsConfigSecurity
 
 pytestmark = [
     pytest.mark.windows_only,
@@ -88,7 +88,7 @@ def test_native_location_ignores_programdata_environment_override(
 ) -> None:
     monkeypatch.setenv("ProgramData", str(tmp_path / "untrusted"))
     directory = WindowsConfigSecurity().default_directory()
-    assert directory.name == "JameFirewall"
+    assert directory.name == "RFirewall"
     assert directory.parent.is_dir()
     assert not directory.is_relative_to(tmp_path)
 
@@ -102,8 +102,8 @@ def test_native_termination_before_replace_preserves_previous_configuration(tmp_
     script = """
 import os, sys, time
 from pathlib import Path
-from jame_firewall.infrastructure.persistence.json_config import JsonConfigAdapter
-from jame_firewall.infrastructure.persistence.windows_security import WindowsConfigSecurity
+from rfirewall.infrastructure.persistence.json_config import JsonConfigAdapter
+from rfirewall.infrastructure.persistence.windows_security import WindowsConfigSecurity
 def pause_before_replace(source, destination):
     Path(sys.argv[2]).write_text('ready', encoding='utf-8')
     time.sleep(30)

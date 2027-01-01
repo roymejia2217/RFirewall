@@ -1,6 +1,6 @@
-# Contributing to JameFirewall
+# Contributing to RFirewall
 
-JameFirewall treats contribution metadata as part of the engineering record, but it does not invent
+RFirewall treats contribution metadata as part of the engineering record, but it does not invent
 a private formatting system where an established convention already exists.
 
 ## Commit messages
@@ -16,7 +16,7 @@ A meaningful body explaining the change.
 Optional-Trailer: value
 ```
 
-JameFirewall deliberately uses a stricter Conventional Commits profile. Every human or agent
+RFirewall deliberately uses a stricter Conventional Commits profile. Every human or agent
 commit requires a body of at least 20 characters, separated from the header by a blank line.
 Headers are limited to 72 characters and body/footer lines to 100 characters. Conventional types
 and the repository scope vocabulary are enforced by Commitlint. Trailers remain optional and, when
@@ -29,7 +29,7 @@ body should explain context that is not already obvious from the subject and dif
 Release Please is the only typed exception: its generated commit is header-only
 `chore(main): release <SemVer>`. CI may select the restricted release profile only when the pull
 request comes from the canonical Release Please branch in this repository and the commit author is
-`jamefirewall-release-roymejia2217[bot]`. The normal profile still rejects the same header-only message from humans
+`rfirewall-release-roymejia2217[bot]`. The normal profile still rejects the same header-only message from humans
 or agents.
 
 Reference: https://www.conventionalcommits.org/en/v1.0.0/
@@ -69,7 +69,7 @@ when no tracked issue exists.
 
 The canonical Release Please pull request is the only body-format exception. Its generated body is
 load-bearing input to Release Please and must not be rewritten into the human PR template.
-`PR Governance` recognizes that exception only for `jamefirewall-release-roymejia2217[bot]`, the same repository, and
+`PR Governance` recognizes that exception only for `rfirewall-release-roymejia2217[bot]`, the same repository, and
 the exact Release Please branch, then validates title/body consistency with the pinned upstream
 `release-please` 17.3.0 parser. Human and agent pull requests never receive this exception.
 
@@ -120,7 +120,7 @@ branch; it is not a general automation bypass.
 
 ## Changelog and release notes
 
-JameFirewall uses **Towncrier 26.9.0** as the sole renderer of `CHANGELOG.md`. The public changelog
+RFirewall uses **Towncrier 26.9.0** as the sole renderer of `CHANGELOG.md`. The public changelog
 follows **Keep a Changelog 1.1.0** and Semantic Versioning. Release Please remains responsible for
 version proposals, tags, and GitHub Releases, but it is configured with `skip-changelog: true` and
 must not write or style `CHANGELOG.md`.

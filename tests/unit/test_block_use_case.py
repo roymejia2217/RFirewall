@@ -7,10 +7,10 @@ import pytest
 from tests.fakes.fake_firewall import InMemoryFirewallAdapter
 from tests.fakes.fake_uac import FakeUACAdapter
 
-from jame_firewall.core.entities import RuleDirection, ScanResult
-from jame_firewall.core.exceptions import PrivilegesRequiredError
-from jame_firewall.core.rule_identity import managed_rule_name
-from jame_firewall.core.use_cases.block_executables import BlockExecutablesUseCase
+from rfirewall.core.entities import RuleDirection, ScanResult
+from rfirewall.core.exceptions import PrivilegesRequiredError
+from rfirewall.core.rule_identity import managed_rule_name
+from rfirewall.core.use_cases.block_executables import BlockExecutablesUseCase
 
 
 def test_block_executables_skips_already_blocked_and_blocks_new(
@@ -42,7 +42,7 @@ def test_block_executables_skips_already_blocked_and_blocks_new(
         firewall=fake_firewall,
         scanner=scanner_mock,
         uac=fake_uac,
-        primary_suffix="jame-block",
+        primary_suffix="r-block",
         on_progress=lambda msg, lvl: progress_events.append((msg, lvl)),
     )
 

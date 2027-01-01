@@ -1,4 +1,4 @@
-name: JameFirewall CI/CD & Automated Release Pipeline
+name: RFirewall CI/CD & Automated Release Pipeline
 
 on:
   push:
@@ -53,7 +53,7 @@ jobs:
         run: uv run mypy src tests scripts
 
       - name: Run portable pytest suite
-        run: uv run pytest -m "not windows_only" --cov=src/jame_firewall --cov-branch
+        run: uv run pytest -m "not windows_only" --cov=src/rfirewall --cov-branch
 
   windows-release-preflight:
     name: Windows Release Preflight
@@ -107,7 +107,7 @@ jobs:
         run: uv run pytest -m windows_system --junitxml=artifacts/pytest-windows-system.xml -v
 
       - name: Build production Windows executable
-        run: uv run pyinstaller --clean --noconfirm JameFirewall.spec
+        run: uv run pyinstaller --clean --noconfirm RFirewall.spec
 
       - name: Install pinned Pester
         shell: pwsh
@@ -122,7 +122,7 @@ jobs:
       - name: Validate packaged executable with Pester
         shell: pwsh
         env:
-          JAMEFIREWALL_EXE: ${{ github.workspace }}\dist\JameFirewall.exe
+          RFIREWALL_EXE: ${{ github.workspace }}\dist\RFirewall.exe
         run: |
           Import-Module Pester -RequiredVersion 5.7.1
           $config = New-PesterConfiguration
@@ -138,17 +138,17 @@ jobs:
         id: candidate-hash
         shell: pwsh
         run: |
-          $hash = (Get-FileHash -Algorithm SHA256 "dist/JameFirewall.exe").Hash.ToLower()
+          $hash = (Get-FileHash -Algorithm SHA256 "dist/RFirewall.exe").Hash.ToLower()
           "sha256=$hash" >> $env:GITHUB_OUTPUT
-          "$hash  JameFirewall.exe" | Out-File -FilePath "dist/JameFirewall.exe.sha256" -Encoding ascii
+          "$hash  RFirewall.exe" | Out-File -FilePath "dist/RFirewall.exe.sha256" -Encoding ascii
 
       - name: Upload verified Windows release candidate
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: windows-release-candidate
           path: |
-            dist/JameFirewall.exe
-            dist/JameFirewall.exe.sha256
+            dist/RFirewall.exe
+            dist/RFirewall.exe.sha256
             artifacts/pytest-windows.xml
             artifacts/pytest-windows-benchmarks.json
             artifacts/pytest-windows-system.xml
@@ -174,8 +174,8 @@ jobs:
         id: release-app-token
         uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3
         with:
-          client-id: ${{ vars.JAMEFIREWALL_RELEASE_APP_CLIENT_ID }}
-          private-key: ${{ secrets.JAMEFIREWALL_RELEASE_APP_PRIVATE_KEY }}
+          client-id: ${{ vars.RFIREWALL_RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RFIREWALL_RELEASE_APP_PRIVATE_KEY }}
           permission-contents: write
           permission-workflows: write
           permission-issues: write
@@ -228,7 +228,7 @@ jobs:
             --expected-sha256 "$EXPECTED_SHA256" \
             --release-version "$RELEASE_VERSION"
 
-          CANONICAL_NAME="JameFirewall-v${RELEASE_VERSION}-windows-x64.exe"
+          CANONICAL_NAME="RFirewall-v${RELEASE_VERSION}-windows-x64.exe"
           echo "CANONICAL_NAME=$CANONICAL_NAME" >> "$GITHUB_ENV"
           echo "RELEASE_TAG=$RELEASE_TAG" >> "$GITHUB_ENV"
 

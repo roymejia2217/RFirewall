@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from jame_firewall.core.exceptions import InstanceCoordinationError
-from jame_firewall.infrastructure.os._win32_mutex import Win32MutexApi
-from jame_firewall.infrastructure.os.instance_lock import WindowsInstanceLock
+from rfirewall.core.exceptions import InstanceCoordinationError
+from rfirewall.infrastructure.os._win32_mutex import Win32MutexApi
+from rfirewall.infrastructure.os.instance_lock import WindowsInstanceLock
 
 pytestmark = [
     pytest.mark.windows_only,
@@ -58,7 +58,7 @@ def stop_probes(processes: list[subprocess.Popen[bytes]], stop: Path) -> None:
 
 
 def test_two_native_processes_race_and_only_one_can_operate(tmp_path: Path) -> None:
-    name = rf"Global\JameFirewall.Instance.tests.{uuid.uuid4().hex}"
+    name = rf"Global\RFirewall.Instance.tests.{uuid.uuid4().hex}"
     stop, start = tmp_path / "stop", tmp_path / "start"
     processes: list[subprocess.Popen[bytes]] = []
     try:
@@ -84,7 +84,7 @@ def test_two_native_processes_race_and_only_one_can_operate(tmp_path: Path) -> N
 def test_abandoned_mutex_is_recovered_after_owner_is_killed(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    name = rf"Global\JameFirewall.Instance.tests.{uuid.uuid4().hex}"
+    name = rf"Global\RFirewall.Instance.tests.{uuid.uuid4().hex}"
     ready, stop, start = tmp_path / "ready", tmp_path / "stop", tmp_path / "start"
     process = launch_probe(name, ready, stop, start)
     keeper: int | None = None
@@ -121,9 +121,9 @@ def test_abandoned_mutex_is_recovered_after_owner_is_killed(
 def test_preexisting_mutex_with_an_unexpected_acl_is_not_a_valid_instance(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from jame_firewall.infrastructure.os import _win32_mutex as native
+    from rfirewall.infrastructure.os import _win32_mutex as native
 
-    name = rf"Global\JameFirewall.Instance.tests.{uuid.uuid4().hex}"
+    name = rf"Global\RFirewall.Instance.tests.{uuid.uuid4().hex}"
     foreign = Win32MutexApi()
     # This producer grants WORLD access; the application must inspect the existing object.
     with monkeypatch.context() as altered_policy:

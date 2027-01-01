@@ -1,6 +1,6 @@
-# JameFirewall CI testing contract
+# RFirewall CI testing contract
 
-JameFirewall uses layered, tool-backed verification. No custom script or successful build is
+RFirewall uses layered, tool-backed verification. No custom script or successful build is
 accepted by itself as proof that the Windows desktop application works.
 
 ## Authoritative tooling
@@ -66,7 +66,7 @@ explicitly to `0.12.19`; CI does not resolve an unbounded latest uv release at r
    Full-catalog enumeration and scoped verification timings cover different work and remain
    diagnostic rather than a hardware-specific speed gate.
 3. The same system lane installs 7-Zip 26.3.0 into `C:\Program Files\7-Zip`, verifies the
-   installed product version, opens JameFirewall Settings, adds that directory through the real
+   installed product version, opens RFirewall Settings, adds that directory through the real
    Add control, verifies Cancel discards edits, injects a replacement failure through the real
    Save control, and requires the modal, disk and saved memory to retain their previous state.
    Retrying Save must commit the full draft and reload it from disk before activation.
@@ -79,12 +79,12 @@ explicitly to `0.12.19`; CI does not resolve an unbounded latest uv release at r
    profiles, enforcement and exact executable paths. Repeating Activate must retain exactly
    two rules per executable without duplicates. Deactivate must remove the managed namespace
    and restore the unprotected status.
-6. **Windows Packaged Runtime** independently builds `dist/JameFirewall.exe` with PyInstaller.
+6. **Windows Packaged Runtime** independently builds `dist/RFirewall.exe` with PyInstaller.
    This job does not depend on the 7-Zip lane, so a system-test failure cannot hide packaging
    evidence and a packaging failure cannot hide system behavior evidence.
 7. Pester copies the executable outside the repository, removes project Python from `PATH`,
    migrates a legacy configuration into protected ProgramData storage, and inspects its owner
-   and ACL. It requires a real `JameFirewall` top-level window, rejects a duplicate launch,
+   and ACL. It requires a real `RFirewall` top-level window, rejects a duplicate launch,
    verifies both duplicate processes exit after acknowledgment, and reports corrupt persisted
    configuration through a native startup error without replacing it or opening the control UI.
    Startup crash logs fail acceptance. This fixture requires an isolated runner without an
@@ -95,7 +95,7 @@ explicitly to `0.12.19`; CI does not resolve an unbounded latest uv release at r
 ## UI automation boundary
 
 Tk/ttk does not expose its widget tree through Microsoft UI Automation with the semantic coverage
-available from WPF, WinForms, WinUI, or Qt. JameFirewall therefore does not treat a UIA driver or
+available from WPF, WinForms, WinUI, or Qt. RFirewall therefore does not treat a UIA driver or
 coordinate/image automation as authoritative evidence for its Tk controls.
 
 The system E2E executes the actual Tk controls in-process on native Windows while retaining the

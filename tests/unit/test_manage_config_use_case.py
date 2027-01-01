@@ -5,8 +5,8 @@ from pathlib import Path
 from tests.fakes.fake_config import MemoryConfigAdapter
 from tests.fakes.fake_registry import FakeRegistryAdapter
 
-from jame_firewall.core.use_cases.manage_config import ManageConfigDirectoriesUseCase
-from jame_firewall.infrastructure.os.filesystem import OSFileSystemAdapter
+from rfirewall.core.use_cases.manage_config import ManageConfigDirectoriesUseCase
+from rfirewall.infrastructure.os.filesystem import OSFileSystemAdapter
 
 
 def test_manage_config_add_remove() -> None:

@@ -12,7 +12,7 @@ VALIDATOR = ROOT / "scripts/validate_commit_range.sh"
 HARNESS = ROOT / "scripts/test-commit-range.sh"
 CONTRIBUTING = ROOT / "CONTRIBUTING.md"
 
-RELEASE_BRANCH = "refs/heads/release-please--branches--main--components--JameFirewall"
+RELEASE_BRANCH = "refs/heads/release-please--branches--main--components--RFirewall"
 
 
 def test_agent_branch_ruleset_blocks_history_rewrites_without_blocking_deletion() -> None:

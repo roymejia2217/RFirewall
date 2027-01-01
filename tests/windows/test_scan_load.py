@@ -11,7 +11,7 @@ from typing import Any
 import psutil
 import pytest
 
-from jame_firewall.infrastructure.os.filesystem import OSFileSystemAdapter
+from rfirewall.infrastructure.os.filesystem import OSFileSystemAdapter
 
 pytestmark = [
     pytest.mark.windows_only,

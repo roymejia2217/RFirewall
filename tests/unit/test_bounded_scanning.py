@@ -8,7 +8,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from jame_firewall.infrastructure.os.filesystem import OSFileSystemAdapter, ScanLimits
+from rfirewall.infrastructure.os.filesystem import OSFileSystemAdapter, ScanLimits
 
 
 def test_complete_scan_deduplicates_overlapping_roots_and_ignores_nonexecutables(

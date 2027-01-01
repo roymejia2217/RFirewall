@@ -5,14 +5,14 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from jame_firewall.core.entities import BlockSummary, StatusSnapshot, SystemStatus, UnblockSummary
-from jame_firewall.core.exceptions import FirewallExecutionError
-from jame_firewall.presentation import constants as C
-from jame_firewall.presentation.windows.main_window import JameFirewallApp
+from rfirewall.core.entities import BlockSummary, StatusSnapshot, SystemStatus, UnblockSummary
+from rfirewall.core.exceptions import FirewallExecutionError
+from rfirewall.presentation import constants as C
+from rfirewall.presentation.windows.main_window import RFirewallApp
 
 
-def controller() -> tuple[JameFirewallApp, MagicMock, MagicMock]:
-    app = JameFirewallApp.__new__(JameFirewallApp)
+def controller() -> tuple[RFirewallApp, MagicMock, MagicMock]:
+    app = RFirewallApp.__new__(RFirewallApp)
     container = MagicMock()
     container.uac.is_admin.return_value = True
     container.config_use_case.get_directories.return_value = []
@@ -114,7 +114,7 @@ def test_config_is_unavailable_during_operation() -> None:
     app, _, dispatcher = controller()
     dispatcher.is_busy = True
     app.root = MagicMock()
-    with patch("jame_firewall.presentation.windows.main_window.ConfigWindow") as dialog:
+    with patch("rfirewall.presentation.windows.main_window.ConfigWindow") as dialog:
         app._on_config_clicked()
     dialog.assert_not_called()
 

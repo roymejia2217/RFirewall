@@ -5,11 +5,11 @@ import json
 import pytest
 from tests.unit.test_netsh_adapter import adapter_with_response, inventory_json, rule_json
 
-from jame_firewall.core.exceptions import FirewallExecutionError
+from rfirewall.core.exceptions import FirewallExecutionError
 
 
 @pytest.mark.parametrize(
-    "suffixes", [["*"], ["jame'; throw 'x"], ["X"], ["x" * 65], [f"ns-{i}" for i in range(9)]]
+    "suffixes", [["*"], ["r'; throw 'x"], ["X"], ["x" * 65], [f"ns-{i}" for i in range(9)]]
 )
 def test_invalid_or_excessive_namespace_scope_never_launches_provider(suffixes: list[str]) -> None:
     adapter, runner = adapter_with_response(inventory_json())
@@ -26,19 +26,19 @@ def test_response_requires_explicit_complete_inventory(complete: object) -> None
         raw["Complete"] = complete
     adapter, _ = adapter_with_response(json.dumps(raw))
     with pytest.raises(FirewallExecutionError):
-        adapter.list_inventory(["jame-block"])
+        adapter.list_inventory(["r-block"])
 
 
 def test_complete_inventory_has_no_fixed_rule_count_ceiling() -> None:
     dto = rule_json()
     rules: list[object] = [{**dto, "Name": f"{dto['Name']}-{index}"} for index in range(2050)]
     adapter, _ = adapter_with_response(inventory_json(rules))
-    assert len(adapter.list_inventory(["jame-block"]).rules) == 2050
+    assert len(adapter.list_inventory(["r-block"]).rules) == 2050
 
 
 def test_inventory_queries_stay_scoped_and_fail_closed_before_expensive_filter_reads() -> None:
     adapter, runner = adapter_with_response(inventory_json())
-    adapter.list_inventory(["jame-block", "adobe-block"])
+    adapter.list_inventory(["r-block", "adobe-block"])
     script: str = runner.run.call_args.args[0][-1]
     assert "Read-Candidates 'PersistentStore' 'Group' $group" not in script
     assert "Read-Candidates 'PersistentStore' 'Name'" in script
@@ -73,9 +73,9 @@ def test_activation_submits_more_than_2048_rules_without_arbitrary_rejection() -
 
     from tests.fakes.fake_uac import FakeUACAdapter
 
-    from jame_firewall.core.entities import FirewallInventory, RuleDirection, ScanResult
-    from jame_firewall.core.rule_identity import managed_rule_name
-    from jame_firewall.core.use_cases.block_executables import BlockExecutablesUseCase
+    from rfirewall.core.entities import FirewallInventory, RuleDirection, ScanResult
+    from rfirewall.core.rule_identity import managed_rule_name
+    from rfirewall.core.use_cases.block_executables import BlockExecutablesUseCase
 
     paths = [Path(f"C:/New/helper-{index}.exe") for index in range(1025)]
     scanner = MagicMock()
@@ -93,4 +93,4 @@ def test_duplicate_native_identity_case_is_rejected() -> None:
     dto = rule_json()
     adapter, _ = adapter_with_response(inventory_json([dto, {**dto, "Name": dto["Name"].upper()}]))
     with pytest.raises(FirewallExecutionError):
-        adapter.list_inventory(["jame-block"])
+        adapter.list_inventory(["r-block"])
