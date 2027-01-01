@@ -4,7 +4,7 @@ import sys
 import time
 from pathlib import Path
 
-from jame_firewall.infrastructure.os.instance_lock import WindowsInstanceLock
+from rfirewall.infrastructure.os.instance_lock import WindowsInstanceLock
 
 
 def main() -> None:

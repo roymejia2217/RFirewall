@@ -5,7 +5,7 @@ import time
 from collections.abc import Callable
 from functools import partial
 
-from jame_firewall.presentation.queue_dispatcher import QueueDispatcher
+from rfirewall.presentation.queue_dispatcher import QueueDispatcher
 
 
 class DummyRoot:

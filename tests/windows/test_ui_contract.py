@@ -8,10 +8,10 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from jame_firewall.infrastructure.container import AppContainer
-from jame_firewall.presentation import constants as C
-from jame_firewall.presentation.windows.config_window import ConfigWindow
-from jame_firewall.presentation.windows.main_window import JameFirewallApp
+from rfirewall.infrastructure.container import AppContainer
+from rfirewall.presentation import constants as C
+from rfirewall.presentation.windows.config_window import ConfigWindow
+from rfirewall.presentation.windows.main_window import RFirewallApp
 
 pytestmark = [
     pytest.mark.windows_only,
@@ -23,18 +23,18 @@ def test_main_window_exposes_and_wires_primary_controls(monkeypatch: pytest.Monk
     """Build the real Tk widget tree and invoke every primary command binding."""
     events: list[str] = []
 
-    monkeypatch.setattr(JameFirewallApp, "_start_async_init", lambda self: None)
+    monkeypatch.setattr(RFirewallApp, "_start_async_init", lambda self: None)
     monkeypatch.setattr(
-        JameFirewallApp, "_on_refresh_clicked", lambda self: events.append("refresh")
+        RFirewallApp, "_on_refresh_clicked", lambda self: events.append("refresh")
     )
-    monkeypatch.setattr(JameFirewallApp, "_on_config_clicked", lambda self: events.append("config"))
-    monkeypatch.setattr(JameFirewallApp, "_on_block_clicked", lambda self: events.append("block"))
+    monkeypatch.setattr(RFirewallApp, "_on_config_clicked", lambda self: events.append("config"))
+    monkeypatch.setattr(RFirewallApp, "_on_block_clicked", lambda self: events.append("block"))
     monkeypatch.setattr(
-        JameFirewallApp, "_on_unblock_clicked", lambda self: events.append("unblock")
+        RFirewallApp, "_on_unblock_clicked", lambda self: events.append("unblock")
     )
 
     container = MagicMock(spec=AppContainer)
-    app = JameFirewallApp(container)
+    app = RFirewallApp(container)
 
     try:
         app.root.update_idletasks()
@@ -80,10 +80,10 @@ def test_main_window_exposes_and_wires_primary_controls(monkeypatch: pytest.Monk
         manage_config.discover_directories.side_effect = slow_discovery
         notice = MagicMock()
         monkeypatch.setattr(
-            "jame_firewall.presentation.windows.config_window.messagebox.showinfo", notice
+            "rfirewall.presentation.windows.config_window.messagebox.showinfo", notice
         )
         monkeypatch.setattr(
-            "jame_firewall.presentation.windows.config_window.messagebox.showerror", notice
+            "rfirewall.presentation.windows.config_window.messagebox.showerror", notice
         )
         try:
             dialog.btn_auto.invoke()

@@ -12,10 +12,10 @@ from typing import Any
 
 import pytest
 
-from jame_firewall.core.cancellation import CancellationToken
-from jame_firewall.core.entities import ProcessStatus
-from jame_firewall.core.exceptions import OperationCancelledError
-from jame_firewall.infrastructure.os.process_runner import SystemProcessRunner
+from rfirewall.core.cancellation import CancellationToken
+from rfirewall.core.entities import ProcessStatus
+from rfirewall.core.exceptions import OperationCancelledError
+from rfirewall.infrastructure.os.process_runner import SystemProcessRunner
 
 pytestmark = [
     pytest.mark.windows_only,
@@ -202,7 +202,7 @@ def test_native_repeated_runs_release_handles_and_reader_threads() -> None:
 def test_failed_job_assignment_never_executes_payload(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from jame_firewall.infrastructure.os._win32_process import Win32Process
+    from rfirewall.infrastructure.os._win32_process import Win32Process
 
     initialize = Win32Process._initialize_api
 

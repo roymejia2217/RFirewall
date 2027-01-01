@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-import jame_firewall
+import rfirewall
 
 
 @pytest.mark.unit
@@ -37,7 +37,7 @@ def test_manifest_and_source_versions_are_strictly_in_lockstep() -> None:
     )
 
     # 3. Código fuente __init__.py
-    source_ver = jame_firewall.__version__
+    source_ver = rfirewall.__version__
 
     # 4. Formato SemVer 2.0.0
     semver_pattern = re.compile(r"^\d+\.\d+\.\d+(-[a-zA-Z0-9_\-\.]+)?$")
@@ -53,7 +53,7 @@ def test_manifest_and_source_versions_are_strictly_in_lockstep() -> None:
 def test_release_please_config_schema_and_package_alignment() -> None:
     """Verifica que release-please-config.json esté correctamente estructurado,
 
-    con release-type 'python' y que 'src/jame_firewall/__init__.py' esté registrado en
+    con release-type 'python' y que 'src/rfirewall/__init__.py' esté registrado en
     extra-files.
     """
     root_dir = Path(__file__).resolve().parent.parent.parent
@@ -64,9 +64,9 @@ def test_release_please_config_schema_and_package_alignment() -> None:
     root_pkg = config_data.get("packages", {}).get(".")
     assert root_pkg is not None, "No se encontró configuración para el paquete raíz '.'"
     assert root_pkg.get("release-type") == "python", "El release-type debe ser 'python'"
-    assert root_pkg.get("package-name") == "JameFirewall", "El package-name debe ser 'JameFirewall'"
+    assert root_pkg.get("package-name") == "RFirewall", "El package-name debe ser 'RFirewall'"
 
     extra_files = root_pkg.get("extra-files", [])
-    assert "src/jame_firewall/__init__.py" in extra_files, (
-        "src/jame_firewall/__init__.py debe estar registrado en extra-files de release-please"
+    assert "src/rfirewall/__init__.py" in extra_files, (
+        "src/rfirewall/__init__.py debe estar registrado en extra-files de release-please"
     )

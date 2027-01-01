@@ -113,20 +113,20 @@ jobs:
         if: >-
           github.event_name == 'pull_request' &&
           !(
-            github.event.pull_request.user.login == 'jamefirewall-release-roymejia2217[bot]' &&
+            github.event.pull_request.user.login == 'rfirewall-release-roymejia2217[bot]' &&
             github.event.pull_request.head.repo.full_name == github.repository &&
             github.event.pull_request.head.ref ==
-              'release-please--branches--main--components--JameFirewall'
+              'release-please--branches--main--components--RFirewall'
           )
         run: uv run towncrier check --compare-with "origin/${{ github.base_ref }}"
 
       - name: Require consolidated changelog for Release Please
         if: >-
           github.event_name == 'pull_request' &&
-          github.event.pull_request.user.login == 'jamefirewall-release-roymejia2217[bot]' &&
+          github.event.pull_request.user.login == 'rfirewall-release-roymejia2217[bot]' &&
           github.event.pull_request.head.repo.full_name == github.repository &&
           github.event.pull_request.head.ref ==
-            'release-please--branches--main--components--JameFirewall'
+            'release-please--branches--main--components--RFirewall'
         run: uv run python scripts/validate_release_changelog.py --require-clean-fragments
 
   quality:
@@ -164,10 +164,10 @@ jobs:
         if: >-
           github.event_name == 'pull_request' &&
           !(
-            github.event.pull_request.user.login == 'jamefirewall-release-roymejia2217[bot]' &&
+            github.event.pull_request.user.login == 'rfirewall-release-roymejia2217[bot]' &&
             github.event.pull_request.head.repo.full_name == github.repository &&
             github.event.pull_request.head.ref ==
-              'release-please--branches--main--components--JameFirewall'
+              'release-please--branches--main--components--RFirewall'
           )
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
@@ -186,7 +186,7 @@ jobs:
       - name: Run portable pytest suite
         run: |
           mkdir -p artifacts
-          uv run pytest -m "not windows_only" --cov=src/jame_firewall --cov-branch --junitxml=artifacts/pytest-linux.xml
+          uv run pytest -m "not windows_only" --cov=src/rfirewall --cov-branch --junitxml=artifacts/pytest-linux.xml
 
       - name: Enforce Standard Readme and remark-lint
         run: |
@@ -194,8 +194,8 @@ jobs:
           docker run --rm \
             --user "$(id -u):$(id -g)" \
             --env HOME=/tmp \
-            --volume "$PWD:/JameFirewall" \
-            --workdir /JameFirewall \
+            --volume "$PWD:/RFirewall" \
+            --workdir /RFirewall \
             docker.io/library/node:24.14.1-bookworm-slim@sha256:b506e7321f176aae77317f99d67a24b272c1f09f1d10f1761f2773447d8da26c \
             sh -eu -c 'cd ci/readme-policy && NPM_CONFIG_IGNORE_SCRIPTS=true npm ci && cd ../.. && ci/readme-policy/node_modules/.bin/remark README.md --frail --rc-path ci/readme-policy/.remarkrc.json'
 
@@ -203,8 +203,8 @@ jobs:
         run: |
           set -euo pipefail
           docker run --rm \
-            --volume "$PWD:/JameFirewall:ro" \
-            --workdir /JameFirewall \
+            --volume "$PWD:/RFirewall:ro" \
+            --workdir /RFirewall \
             lycheeverse/lychee:0.24.2@sha256:e2d19e57cf6ab037026f20b8e449a1f30d9d7f81eef4194763aab2eab20bd28d \
             --no-progress --root-dir . README.md
 
@@ -301,7 +301,7 @@ jobs:
         run: uv sync --frozen --all-extras --python 3.11
 
       - name: Build production Windows executable
-        run: uv run pyinstaller --clean --noconfirm JameFirewall.spec
+        run: uv run pyinstaller --clean --noconfirm RFirewall.spec
 
       - name: Install pinned Pester
         shell: pwsh
@@ -316,7 +316,7 @@ jobs:
       - name: Run packaged executable contract with Pester
         shell: pwsh
         env:
-          JAMEFIREWALL_EXE: ${{ github.workspace }}\dist\JameFirewall.exe
+          RFIREWALL_EXE: ${{ github.workspace }}\dist\RFirewall.exe
         run: |
           New-Item -ItemType Directory -Force -Path artifacts | Out-Null
           Import-Module Pester -RequiredVersion 5.7.1
@@ -336,7 +336,7 @@ jobs:
           name: windows-package-evidence
           path: |
             artifacts/pester-windows.xml
-            dist/JameFirewall.exe
+            dist/RFirewall.exe
             crash_log.txt
           if-no-files-found: warn
 

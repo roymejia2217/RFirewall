@@ -3,8 +3,8 @@
 from pathlib import Path
 from unittest.mock import MagicMock
 
-from jame_firewall.core.entities import ScanIssue, ScanResult
-from jame_firewall.core.use_cases.scan_directories import ScanAndPruneDirectoriesUseCase
+from rfirewall.core.entities import ScanIssue, ScanResult
+from rfirewall.core.use_cases.scan_directories import ScanAndPruneDirectoriesUseCase
 
 
 def test_scan_use_case_delegates_to_scanner() -> None:

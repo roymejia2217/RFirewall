@@ -7,10 +7,10 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from jame_firewall.core.entities import FirewallRule, ProcessResult, ProcessStatus, RuleDirection
-from jame_firewall.core.rule_identity import MANAGED_GROUP, managed_rule_name
-from jame_firewall.infrastructure.firewall.netsh_adapter import WindowsNetshAdapter
-from jame_firewall.infrastructure.os.process_runner import SystemProcessRunner
+from rfirewall.core.entities import FirewallRule, ProcessResult, ProcessStatus, RuleDirection
+from rfirewall.core.rule_identity import MANAGED_GROUP, managed_rule_name
+from rfirewall.infrastructure.firewall.netsh_adapter import WindowsNetshAdapter
+from rfirewall.infrastructure.os.process_runner import SystemProcessRunner
 
 pytestmark = [
     pytest.mark.windows_only,
@@ -22,8 +22,8 @@ pytestmark = [
 def test_native_batch_catalog_fail_closed_without_policy_mutation(
     scenario: str,
 ) -> None:
-    path = Path("C:/Fixtures/jame-batch-probe.exe")
-    suffix = "jame-batch-probe"
+    path = Path("C:/Fixtures/r-batch-probe.exe")
+    suffix = "r-batch-probe"
     name = managed_rule_name(path, RuleDirection.OUT, suffix)
     rule = FirewallRule(name, path, RuleDirection.OUT, group=MANAGED_GROUP)
     capture = MagicMock()
@@ -40,11 +40,11 @@ def test_native_batch_catalog_fail_closed_without_policy_mutation(
     mocked_provider = """
 $script:scenario = '__SCENARIO__'
 $script:target = '__TARGET__'
-$script:program = 'C:\\Fixtures\\jame-batch-probe.exe'
+$script:program = 'C:\\Fixtures\\r-batch-probe.exe'
 function Get-NetFirewallRule {
     param([string]$PolicyStore, [switch]$All)
     if ($script:scenario -eq 'denied') { throw 'fixture provider denied' }
-    $group = if ($script:scenario -eq 'foreign') { 'Foreign' } else { 'JameFirewall.v1' }
+    $group = if ($script:scenario -eq 'foreign') { 'Foreign' } else { 'RFirewall.v1' }
     $item = [PSCustomObject]@{
         Name = $script:target
         Group = $group

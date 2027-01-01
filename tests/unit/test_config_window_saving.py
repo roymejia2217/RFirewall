@@ -8,7 +8,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from jame_firewall.presentation.windows.config_window import ConfigWindow
+from rfirewall.presentation.windows.config_window import ConfigWindow
 
 
 @dataclass
@@ -114,7 +114,7 @@ def test_failed_save_preserves_modal_and_draft_without_success_callback(tmp_path
     callback = MagicMock()
     window = DraftWindow(use_case, list(edited), callback)
 
-    with patch("jame_firewall.presentation.windows.config_window.messagebox.showerror") as error:
+    with patch("rfirewall.presentation.windows.config_window.messagebox.showerror") as error:
         ConfigWindow.save_and_close(cast(ConfigWindow, window))
 
     assert use_case.replacement_attempts == [[Path(path) for path in edited]]
@@ -135,7 +135,7 @@ def test_successful_save_commits_once_then_notifies_and_closes(tmp_path: Path) -
         observed.append((message, list(use_case.saved), window.destroyed))
 
     window._on_saved_callback = callback
-    with patch("jame_firewall.presentation.windows.config_window.messagebox.showerror") as error:
+    with patch("rfirewall.presentation.windows.config_window.messagebox.showerror") as error:
         ConfigWindow.save_and_close(cast(ConfigWindow, window))
 
     expected = [Path(path) for path in edited]
@@ -156,7 +156,7 @@ def test_auto_detect_edits_draft_and_cancel_discards_it(tmp_path: Path) -> None:
     callback = MagicMock()
     window = DraftWindow(use_case, [str(path) for path in draft], callback)
 
-    with patch("jame_firewall.presentation.windows.config_window.messagebox.showinfo"):
+    with patch("rfirewall.presentation.windows.config_window.messagebox.showinfo"):
         ConfigWindow.auto_detect(cast(ConfigWindow, window))
         window._dispatcher.run_worker()
         window._dispatcher.deliver_updates()
@@ -190,7 +190,7 @@ def test_discovery_runs_off_ui_and_updates_only_through_dispatcher(tmp_path: Pat
         widget.delete.side_effect = ui_only
         widget.insert.side_effect = ui_only
 
-    with patch("jame_firewall.presentation.windows.config_window.messagebox.showinfo") as notice:
+    with patch("rfirewall.presentation.windows.config_window.messagebox.showinfo") as notice:
         notice.side_effect = ui_only
         ConfigWindow.auto_detect(cast(ConfigWindow, window))
         assert use_case.discovery_inputs == []
@@ -219,7 +219,7 @@ def test_discovery_error_preserves_draft_and_reports_on_ui(tmp_path: Path) -> No
     use_case = DraftUseCase([], discovery_error=OSError("registry unavailable"))
     window = DraftWindow(use_case, list(draft))
 
-    with patch("jame_firewall.presentation.windows.config_window.messagebox.showerror") as error:
+    with patch("rfirewall.presentation.windows.config_window.messagebox.showerror") as error:
         ConfigWindow.auto_detect(cast(ConfigWindow, window))
         window._dispatcher.run_worker()
         error.assert_not_called()
@@ -241,8 +241,8 @@ def test_cancel_suppresses_late_discovery_result_or_error(tmp_path: Path, fail: 
     )
     window = DraftWindow(use_case, list(draft))
     with (
-        patch("jame_firewall.presentation.windows.config_window.messagebox.showinfo") as info,
-        patch("jame_firewall.presentation.windows.config_window.messagebox.showerror") as error,
+        patch("rfirewall.presentation.windows.config_window.messagebox.showinfo") as info,
+        patch("rfirewall.presentation.windows.config_window.messagebox.showerror") as error,
     ):
         ConfigWindow.auto_detect(cast(ConfigWindow, window))
         window.destroy()
@@ -261,7 +261,7 @@ def test_discovering_modal_rejects_conflicting_commands(tmp_path: Path, operatio
     window = DraftWindow(DraftUseCase([]), [str(tmp_path / "manual")])
     window._discovering = True
     with patch(
-        "jame_firewall.presentation.windows.config_window.filedialog.askdirectory"
+        "rfirewall.presentation.windows.config_window.filedialog.askdirectory"
     ) as picker:
         picker.return_value = str(tmp_path / "another")
         getattr(ConfigWindow, operation)(cast(ConfigWindow, window))
@@ -277,8 +277,8 @@ def test_busy_dispatcher_rejects_discovery_without_leaving_modal_disabled(tmp_pa
     window = DraftWindow(DraftUseCase([]), [str(tmp_path / "manual")])
     window._dispatcher.accept = False
     with (
-        patch("jame_firewall.presentation.windows.config_window.messagebox.showinfo"),
-        patch("jame_firewall.presentation.windows.config_window.messagebox.showerror"),
+        patch("rfirewall.presentation.windows.config_window.messagebox.showinfo"),
+        patch("rfirewall.presentation.windows.config_window.messagebox.showerror"),
     ):
         ConfigWindow.auto_detect(cast(ConfigWindow, window))
     assert window._dispatcher.tasks == []

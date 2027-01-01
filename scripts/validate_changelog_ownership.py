@@ -15,7 +15,7 @@ from scripts.validate_release_changelog import validate as validate_release_chan
 ROOT = Path(__file__).resolve().parents[1]
 CHANGELOG = "CHANGELOG.md"
 FRAGMENT_PREFIX = "changelog.d/"
-RELEASE_BRANCH = "release-please--branches--main--components--JameFirewall"
+RELEASE_BRANCH = "release-please--branches--main--components--RFirewall"
 RELEASE_PREP_BRANCH = re.compile(
     r"^release/changelog-(?P<version>[0-9]+\.[0-9]+\.[0-9]+"
     r"(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?)$"
@@ -27,7 +27,7 @@ RELEASE_PREP_TITLE = re.compile(
 RELEASE_PLEASE_FILES = {
     ".release-please-manifest.json",
     "pyproject.toml",
-    "src/jame_firewall/__init__.py",
+    "src/rfirewall/__init__.py",
 }
 
 
@@ -89,7 +89,7 @@ def is_release_please(
     repository: str,
 ) -> bool:
     return (
-        pr_author == "jamefirewall-release-roymejia2217[bot]"
+        pr_author == "rfirewall-release-roymejia2217[bot]"
         and head_branch == RELEASE_BRANCH
         and head_repository == repository
     )

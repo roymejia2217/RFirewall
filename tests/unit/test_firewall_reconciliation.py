@@ -9,8 +9,8 @@ import pytest
 from tests.fakes.fake_firewall import InMemoryFirewallAdapter
 from tests.fakes.fake_uac import FakeUACAdapter
 
-from jame_firewall.core.cancellation import CancellationToken
-from jame_firewall.core.entities import (
+from rfirewall.core.cancellation import CancellationToken
+from rfirewall.core.entities import (
     FirewallInventory,
     FirewallRule,
     RuleDirection,
@@ -19,11 +19,11 @@ from jame_firewall.core.entities import (
     StatusSnapshot,
     SystemStatus,
 )
-from jame_firewall.core.exceptions import FirewallExecutionError, OperationCancelledError
-from jame_firewall.core.rule_identity import MANAGED_GROUP, managed_rule_name
-from jame_firewall.core.use_cases.audit_status import AuditFirewallStatusUseCase
-from jame_firewall.core.use_cases.block_executables import BlockExecutablesUseCase
-from jame_firewall.core.use_cases.unblock_rules import UnblockRulesUseCase
+from rfirewall.core.exceptions import FirewallExecutionError, OperationCancelledError
+from rfirewall.core.rule_identity import MANAGED_GROUP, managed_rule_name
+from rfirewall.core.use_cases.audit_status import AuditFirewallStatusUseCase
+from rfirewall.core.use_cases.block_executables import BlockExecutablesUseCase
+from rfirewall.core.use_cases.unblock_rules import UnblockRulesUseCase
 
 
 def scanner_for(*paths: Path) -> MagicMock:
@@ -90,7 +90,7 @@ def test_failed_inventory_is_reported_as_error() -> None:
 
 def test_unblock_preserves_foreign_rules_with_matching_suffix() -> None:
     firewall = InMemoryFirewallAdapter()
-    name = "Corporate jame-block policy"
+    name = "Corporate r-block policy"
     firewall.add_rule(name, Path("C:/Corporate/helper.exe"), RuleDirection.OUT)
     summary = UnblockRulesUseCase(firewall, FakeUACAdapter()).execute()
     assert summary.removed_count == 0
@@ -263,7 +263,7 @@ def test_unblock_reports_surviving_rule_after_ownership_reassignment() -> None:
     assert summary.failed_count == 1
     assert summary.errors
     assert firewall.has_rule(rule.name)
-    inventory = firewall.list_inventory(["jame-block"])
+    inventory = firewall.list_inventory(["r-block"])
     assert len(inventory.rules) == 1
     assert inventory.rules[0].group == "Corporate"
 

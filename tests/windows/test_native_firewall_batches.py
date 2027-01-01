@@ -10,15 +10,15 @@ from pathlib import Path
 
 import pytest
 
-from jame_firewall.core.entities import FirewallRule, ProcessResult, RuleDirection, SystemStatus
-from jame_firewall.core.rule_identity import MANAGED_GROUP, is_managed_rule, managed_rule_name
-from jame_firewall.core.use_cases.audit_status import AuditFirewallStatusUseCase
-from jame_firewall.core.use_cases.block_executables import BlockExecutablesUseCase
-from jame_firewall.core.use_cases.unblock_rules import UnblockRulesUseCase
-from jame_firewall.infrastructure.firewall.netsh_adapter import WindowsNetshAdapter
-from jame_firewall.infrastructure.os.filesystem import OSFileSystemAdapter
-from jame_firewall.infrastructure.os.process_runner import SystemProcessRunner
-from jame_firewall.infrastructure.os.uac_manager import WindowsUACAdapter
+from rfirewall.core.entities import FirewallRule, ProcessResult, RuleDirection, SystemStatus
+from rfirewall.core.rule_identity import MANAGED_GROUP, is_managed_rule, managed_rule_name
+from rfirewall.core.use_cases.audit_status import AuditFirewallStatusUseCase
+from rfirewall.core.use_cases.block_executables import BlockExecutablesUseCase
+from rfirewall.core.use_cases.unblock_rules import UnblockRulesUseCase
+from rfirewall.infrastructure.firewall.netsh_adapter import WindowsNetshAdapter
+from rfirewall.infrastructure.os.filesystem import OSFileSystemAdapter
+from rfirewall.infrastructure.os.process_runner import SystemProcessRunner
+from rfirewall.infrastructure.os.uac_manager import WindowsUACAdapter
 
 pytestmark = [
     pytest.mark.windows_only,
@@ -41,7 +41,7 @@ def test_multi_batch_native_round_trip_and_command_baseline(
     record_testsuite_property: Callable[[str, object], None],
 ) -> None:
     assert WindowsUACAdapter().is_admin()
-    suffix = "jame-batch-" + uuid.uuid4().hex[:12]
+    suffix = "r-batch-" + uuid.uuid4().hex[:12]
     paths = []
     for i in range(10):
         path = tmp_path / f"helper{i}.exe"
@@ -107,7 +107,7 @@ def test_native_reconciliation_scales_past_small_rule_sets(
 ) -> None:
     """Exercise the production lifecycle above the rule count seen on a real Adobe workstation."""
     assert WindowsUACAdapter().is_admin()
-    suffix = "jame-scale-" + uuid.uuid4().hex[:12]
+    suffix = "r-scale-" + uuid.uuid4().hex[:12]
     programs = [tmp_path / f"scale-{index:03d}.exe" for index in range(132)]
     for program in programs:
         shutil.copy2(sys.executable, program)
@@ -148,7 +148,7 @@ def test_native_reconciliation_scales_past_small_rule_sets(
 
 
 def test_native_batch_failure_preserves_foreign_rule_and_continues(tmp_path: Path) -> None:
-    suffix = "jame-batch-" + uuid.uuid4().hex[:12]
+    suffix = "r-batch-" + uuid.uuid4().hex[:12]
     paths = [tmp_path / f"probe{i}.exe" for i in range(3)]
     rules = [
         FirewallRule(

@@ -12,8 +12,8 @@ PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 : "${REPOSITORY:=}"
 
 release_subject_regex='^chore\(main\): release [0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$'
-release_bot_email='334589023+jamefirewall-release-roymejia2217[bot]@users.noreply.github.com'
-release_branch='release-please--branches--main--components--JameFirewall'
+release_bot_email='334589023+rfirewall-release-roymejia2217[bot]@users.noreply.github.com'
+release_branch='release-please--branches--main--components--RFirewall'
 
 normal_commitlint() {
   local sha="$1"
@@ -36,7 +36,7 @@ validate_release_commit() {
   subject="$(git show -s --format='%s' "$sha")"
 
   test "$author_email" = "$release_bot_email" || {
-    echo "Release commit author is not jamefirewall-release-roymejia2217[bot]: $author_email" >&2
+    echo "Release commit author is not rfirewall-release-roymejia2217[bot]: $author_email" >&2
     exit 1
   }
   [[ "$subject" =~ $release_subject_regex ]] || {
@@ -114,7 +114,7 @@ validate_range() {
 }
 
 if [ "$EVENT_NAME" = "pull_request" ] &&
-   [ "$PR_AUTHOR" = "jamefirewall-release-roymejia2217[bot]" ] &&
+   [ "$PR_AUTHOR" = "rfirewall-release-roymejia2217[bot]" ] &&
    [ "$HEAD_REPOSITORY" = "$REPOSITORY" ] &&
    [ "$HEAD_BRANCH" = "$release_branch" ]; then
   mapfile -t release_commits < <(git rev-list --reverse "$BASE_SHA..$HEAD_SHA")

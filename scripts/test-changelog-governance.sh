@@ -49,7 +49,7 @@ done
 
 uv run towncrier build   --config "$TMP/pyproject.toml"   --dir "$TMP"   --yes   --version 9.9.9   --date 2026-01-02 >/dev/null
 
-grep -F   '## [9.9.9](https://github.com/roymejia2217/JameFirewall/releases/tag/v9.9.9) - 2026-01-02'   "$TMP/CHANGELOG.md" >/dev/null
+grep -F   '## [9.9.9](https://github.com/roymejia2217/RFirewall/releases/tag/v9.9.9) - 2026-01-02'   "$TMP/CHANGELOG.md" >/dev/null
 
 grep -F '### Added' "$TMP/CHANGELOG.md" >/dev/null
 

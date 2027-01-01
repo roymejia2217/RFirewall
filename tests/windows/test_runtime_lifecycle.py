@@ -9,10 +9,10 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from jame_firewall.core.cancellation import CancellationToken
-from jame_firewall.infrastructure.container import AppContainer
-from jame_firewall.infrastructure.os.process_runner import SystemProcessRunner
-from jame_firewall.presentation.windows.main_window import JameFirewallApp
+from rfirewall.core.cancellation import CancellationToken
+from rfirewall.infrastructure.container import AppContainer
+from rfirewall.infrastructure.os.process_runner import SystemProcessRunner
+from rfirewall.presentation.windows.main_window import RFirewallApp
 
 pytestmark = [
     pytest.mark.windows_only,
@@ -64,8 +64,8 @@ def test_native_close_waits_for_worker_and_drops_late_ui_updates() -> None:
 def _exercise_native_close() -> None:
     container = MagicMock(spec=AppContainer)
     container.cancellation = CancellationToken()
-    with patch.object(JameFirewallApp, "_start_async_init", lambda self: None):
-        app = JameFirewallApp(container)
+    with patch.object(RFirewallApp, "_start_async_init", lambda self: None):
+        app = RFirewallApp(container)
     started = threading.Event()
     release = threading.Event()
     finished = threading.Event()

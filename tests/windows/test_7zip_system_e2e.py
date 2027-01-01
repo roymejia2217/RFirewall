@@ -20,12 +20,12 @@ from tests.windows.firewall_probe import (
     managed_rule_names,
 )
 
-from jame_firewall.core.execution import OPERATION_TIMEOUT_SECONDS
-from jame_firewall.infrastructure.container import AppContainer
-from jame_firewall.infrastructure.persistence.json_config import JsonConfigAdapter
-from jame_firewall.presentation import constants as C
-from jame_firewall.presentation.windows.config_window import ConfigWindow
-from jame_firewall.presentation.windows.main_window import JameFirewallApp
+from rfirewall.core.execution import OPERATION_TIMEOUT_SECONDS
+from rfirewall.infrastructure.container import AppContainer
+from rfirewall.infrastructure.persistence.json_config import JsonConfigAdapter
+from rfirewall.presentation import constants as C
+from rfirewall.presentation.windows.config_window import ConfigWindow
+from rfirewall.presentation.windows.main_window import RFirewallApp
 
 pytestmark = [
     pytest.mark.windows_only,
@@ -51,7 +51,7 @@ def _probe_active_managed_rules() -> list[ActiveFirewallRuleSnapshot]:
     # Query the whole native namespace so unexpected duplicates cannot hide behind names.
     script = """$ErrorActionPreference = 'Stop'
 $items = @(Get-NetFirewallRule -PolicyStore ActiveStore | Where-Object {
-    $_.Name.StartsWith('jame-block:v1:', [StringComparison]::OrdinalIgnoreCase)
+    $_.Name.StartsWith('r-block:v1:', [StringComparison]::OrdinalIgnoreCase)
 } | ForEach-Object {
     $rule = $_
     $states = @($rule.EnforcementStatus)
@@ -87,7 +87,7 @@ ConvertTo-Json -InputObject $items -Depth 4 -Compress
 
 
 def _pump_until(
-    app: JameFirewallApp,
+    app: RFirewallApp,
     predicate: Callable[[], bool],
     *,
     timeout: float,
@@ -105,10 +105,10 @@ def _pump_until(
         f"unblock_state={app.unblock_button.cget('state')!r}; "
         f"log={_log_text(app)!r}"
     )
-    raise AssertionError(f"timed out waiting for JameFirewall UI state; {diagnostics}")
+    raise AssertionError(f"timed out waiting for RFirewall UI state; {diagnostics}")
 
 
-def _log_text(app: JameFirewallApp) -> str:
+def _log_text(app: RFirewallApp) -> str:
     return str(app.log_text.text.get("1.0", "end-1c"))
 
 
@@ -123,7 +123,7 @@ def _rules_for_programs(
     ]
 
 
-def _find_config_dialog(app: JameFirewallApp) -> ConfigWindow:
+def _find_config_dialog(app: RFirewallApp) -> ConfigWindow:
     dialogs = [child for child in app.root.winfo_children() if isinstance(child, ConfigWindow)]
     assert len(dialogs) == 1
     return dialogs[0]
@@ -150,7 +150,7 @@ def test_7zip_path_toggle_creates_and_removes_real_firewall_rules(
 
     baseline_dir = tmp_path / "baseline-empty"
     baseline_dir.mkdir()
-    config_path = tmp_path / "jamefirewall-system-e2e.json"
+    config_path = tmp_path / "rfirewall-system-e2e.json"
     config_path.write_text(
         json.dumps({"directories": [str(baseline_dir)]}),
         encoding="utf-8",
@@ -160,9 +160,9 @@ def test_7zip_path_toggle_creates_and_removes_real_firewall_rules(
     container.unblock_use_case.execute()
     assert not _rules_for_programs(expected_rule_names, expected_executables)
 
-    app: JameFirewallApp | None = None
+    app: RFirewallApp | None = None
     try:
-        app = JameFirewallApp(container)
+        app = RFirewallApp(container)
         _pump_until(
             app,
             lambda: app.status_label.cget("text") != C.STATUS_LOADING,
@@ -170,7 +170,7 @@ def test_7zip_path_toggle_creates_and_removes_real_firewall_rules(
         )
 
         monkeypatch.setattr(
-            "jame_firewall.presentation.windows.config_window.filedialog.askdirectory",
+            "rfirewall.presentation.windows.config_window.filedialog.askdirectory",
             lambda **_: str(seven_zip_dir),
         )
 
@@ -205,10 +205,10 @@ def test_7zip_path_toggle_creates_and_removes_real_firewall_rules(
 
         with monkeypatch.context() as failing_save:
             failing_save.setattr(
-                "jame_firewall.infrastructure.persistence.json_config.os.replace", fail_replace
+                "rfirewall.infrastructure.persistence.json_config.os.replace", fail_replace
             )
             failing_save.setattr(
-                "jame_firewall.presentation.windows.config_window.messagebox.showerror",
+                "rfirewall.presentation.windows.config_window.messagebox.showerror",
                 error_notice,
             )
             dialog.btn_save.invoke()
@@ -232,7 +232,7 @@ def test_7zip_path_toggle_creates_and_removes_real_firewall_rules(
         missing_root = tmp_path / "removed-after-configuration"
         missing_root.mkdir()
         monkeypatch.setattr(
-            "jame_firewall.presentation.windows.config_window.filedialog.askdirectory",
+            "rfirewall.presentation.windows.config_window.filedialog.askdirectory",
             lambda **_: str(missing_root),
         )
         app.config_button.invoke()
@@ -282,7 +282,7 @@ def test_7zip_path_toggle_creates_and_removes_real_firewall_rules(
         assert C.MSG_SUCCESS_BLOCK in block_log, block_log
 
         created_rules = _rules_for_programs(expected_rule_names, expected_executables)
-        assert created_rules, "JameFirewall created no 7-Zip firewall rules"
+        assert created_rules, "RFirewall created no 7-Zip firewall rules"
         assert len(created_rules) == 2 * len(expected_executables)
         assert len(_probe_active_managed_rules()) == len(created_rules)
         assert {rule["Name"] for rule in created_rules} == set(expected_rule_names)
@@ -297,7 +297,7 @@ def test_7zip_path_toggle_creates_and_removes_real_firewall_rules(
             assert {rule["Direction"] for rule in rules} == {"Inbound", "Outbound"}, executable
             assert all(rule["Action"] == "Block" for rule in rules), executable
             assert all(rule["Enabled"] == "True" for rule in rules), executable
-            assert all(rule["Group"] == "JameFirewall.v1" for rule in rules), executable
+            assert all(rule["Group"] == "RFirewall.v1" for rule in rules), executable
             assert all(rule["Profile"] == "Any" for rule in rules), executable
             assert all(rule["PrimaryStatus"] == "OK" for rule in rules), executable
             for rule in rules:

@@ -7,11 +7,11 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from jame_firewall.core.entities import FirewallRule, ProcessResult, ProcessStatus, RuleDirection
-from jame_firewall.core.exceptions import FirewallExecutionError
-from jame_firewall.core.execution import OPERATION_TIMEOUT_SECONDS, operation_budget
-from jame_firewall.core.rule_identity import MANAGED_GROUP, managed_rule_name
-from jame_firewall.infrastructure.firewall.netsh_adapter import WindowsNetshAdapter
+from rfirewall.core.entities import FirewallRule, ProcessResult, ProcessStatus, RuleDirection
+from rfirewall.core.exceptions import FirewallExecutionError
+from rfirewall.core.execution import OPERATION_TIMEOUT_SECONDS, operation_budget
+from rfirewall.core.rule_identity import MANAGED_GROUP, managed_rule_name
+from rfirewall.infrastructure.firewall.netsh_adapter import WindowsNetshAdapter
 
 
 def inventory_json(rules: list[object] | None = None, **flags: bool) -> str:
@@ -31,7 +31,7 @@ def rule_json() -> dict[str, Any]:
     path = Path("C:/Aplicación/ayudante.exe")
     return {
         "Name": managed_rule_name(path, RuleDirection.OUT),
-        "DisplayName": "Ayudante — JameFirewall",
+        "DisplayName": "Ayudante — RFirewall",
         "Program": str(path),
         "Direction": "Outbound",
         "Action": "Block",
@@ -63,7 +63,7 @@ def command_script(runner: MagicMock) -> str:
 def test_inventory_keeps_native_identity_separate_from_display_name() -> None:
     dto = rule_json()
     adapter, runner = adapter_with_response(inventory_json([dto]))
-    inventory = adapter.list_inventory(["jame-block"])
+    inventory = adapter.list_inventory(["r-block"])
     assert len(inventory.rules) == 1
     rule = inventory.rules[0]
     assert rule.name == dto["Name"]
@@ -80,18 +80,18 @@ def test_inventory_keeps_native_identity_separate_from_display_name() -> None:
 
 def test_inventory_returns_authoritative_empty_set_without_fallback() -> None:
     adapter, runner = adapter_with_response(inventory_json())
-    assert adapter.list_inventory(["jame-block"]).rules == ()
+    assert adapter.list_inventory(["r-block"]).rules == ()
     runner.run.assert_called_once()
 
 
 def test_firewall_provider_timeout_uses_operation_window_instead_of_fixed_30_seconds() -> None:
     adapter, runner = adapter_with_response(inventory_json())
-    adapter.list_inventory(["jame-block"])
+    adapter.list_inventory(["r-block"])
     assert runner.run.call_args.kwargs["timeout"] == OPERATION_TIMEOUT_SECONDS
 
     runner.reset_mock()
     with operation_budget(75.0, clock=lambda: 10.0):
-        adapter.list_inventory(["jame-block"])
+        adapter.list_inventory(["r-block"])
     assert runner.run.call_args.kwargs["timeout"] == pytest.approx(75.0)
 
 
@@ -100,7 +100,7 @@ def test_inventory_preserves_disabled_policy_and_ineffective_rule_flags() -> Non
     adapter, _ = adapter_with_response(
         inventory_json([dto], ProfilesEnabled=False, LocalRulesAllowed=False)
     )
-    inventory = adapter.list_inventory(["jame-block"])
+    inventory = adapter.list_inventory(["r-block"])
     assert not inventory.profiles_enabled
     assert not inventory.local_rules_allowed
     assert not inventory.rules[0].enabled
@@ -111,7 +111,7 @@ def test_inventory_preserves_disabled_policy_and_ineffective_rule_flags() -> Non
 def test_failed_inventory_query_raises_without_fallback() -> None:
     adapter, runner = adapter_with_response(code=1)
     with pytest.raises(FirewallExecutionError):
-        adapter.list_inventory(["jame-block"])
+        adapter.list_inventory(["r-block"])
     runner.run.assert_called_once()
 
 
@@ -133,7 +133,7 @@ def test_failed_inventory_query_raises_without_fallback() -> None:
 def test_inventory_rejects_malformed_or_incomplete_provider_response(output: str) -> None:
     adapter, runner = adapter_with_response(output)
     with pytest.raises(FirewallExecutionError):
-        adapter.list_inventory(["jame-block"])
+        adapter.list_inventory(["r-block"])
     runner.run.assert_called_once()
 
 
@@ -157,12 +157,12 @@ def test_inventory_rejects_invalid_rule_attribute(attribute: str, value: object)
     dto = {**rule_json(), attribute: value}
     adapter, _ = adapter_with_response(inventory_json([dto]))
     with pytest.raises(FirewallExecutionError):
-        adapter.list_inventory(["jame-block"])
+        adapter.list_inventory(["r-block"])
 
 
 def test_inventory_reads_active_policy_and_program_filters() -> None:
     adapter, runner = adapter_with_response(inventory_json())
-    adapter.list_inventory(["jame-block", "adobe-block"])
+    adapter.list_inventory(["r-block", "adobe-block"])
     script = command_script(runner)
     assert "ActiveStore" in script
     assert "PersistentStore" in script
@@ -185,7 +185,7 @@ def test_inventory_rejects_duplicate_native_names_as_ambiguous() -> None:
     dto = rule_json()
     adapter, _ = adapter_with_response(inventory_json([dto, dto]))
     with pytest.raises(FirewallExecutionError):
-        adapter.list_inventory(["jame-block"])
+        adapter.list_inventory(["r-block"])
 
 
 def test_add_uses_canonical_native_name_and_escapes_program_path() -> None:
@@ -215,7 +215,7 @@ def test_repair_recreates_verified_owned_rule_to_restore_unrestricted_scope() ->
 
 def test_add_refuses_noncanonical_name_without_invoking_provider() -> None:
     adapter, runner = adapter_with_response()
-    assert not adapter.add_rule("helper jame-block", Path("C:/helper.exe"), RuleDirection.OUT)
+    assert not adapter.add_rule("helper r-block", Path("C:/helper.exe"), RuleDirection.OUT)
     runner.run.assert_not_called()
 
 
@@ -301,7 +301,7 @@ def test_delete_reports_provider_failure() -> None:
 def test_inventory_checks_native_enforcement_states(states: list[str], effective: bool) -> None:
     dto = {**rule_json(), "EnforcementStates": states}
     adapter, _ = adapter_with_response(inventory_json([dto]))
-    assert adapter.list_inventory(["jame-block"]).rules[0].effective is effective
+    assert adapter.list_inventory(["r-block"]).rules[0].effective is effective
 
 
 @pytest.mark.parametrize("states", [None, "Enforced", {}, [1]])
@@ -309,7 +309,7 @@ def test_inventory_rejects_invalid_enforcement_states(states: object) -> None:
     dto = {**rule_json(), "EnforcementStates": states}
     adapter, _ = adapter_with_response(inventory_json([dto]))
     with pytest.raises(FirewallExecutionError):
-        adapter.list_inventory(["jame-block"])
+        adapter.list_inventory(["r-block"])
 
 
 @pytest.mark.parametrize(
@@ -323,7 +323,7 @@ def test_incomplete_process_never_parses_inventory_even_with_valid_partial_json(
         status, 0, inventory_json([rule_json()]), "partial output"
     )
     with pytest.raises(FirewallExecutionError):
-        adapter.list_inventory(["jame-block"])
+        adapter.list_inventory(["r-block"])
     runner.run.assert_called_once()
 
 

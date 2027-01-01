@@ -2,11 +2,11 @@
 
 from pathlib import Path
 
-from jame_firewall.infrastructure.container import AppContainer
+from rfirewall.infrastructure.container import AppContainer
 
 
 def test_app_container_create_production(tmp_path: Path) -> None:
-    config_file = tmp_path / "jamefirewall_config.json"
+    config_file = tmp_path / "rfirewall_config.json"
     container = AppContainer.create_production(config_path=config_file)
 
     assert container.firewall is not None

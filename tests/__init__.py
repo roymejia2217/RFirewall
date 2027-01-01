@@ -1,1 +1,1 @@
-"""Suite de pruebas automatizadas para JameFirewall."""
+"""Suite de pruebas automatizadas para RFirewall."""

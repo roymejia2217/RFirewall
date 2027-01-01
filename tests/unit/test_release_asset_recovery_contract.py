@@ -14,8 +14,8 @@ def test_regular_publisher_uses_shared_staging_adapter() -> None:
     publish = workflow.split("  publish-windows:\n", 1)[1]
 
     assert "scripts/stage_release_assets.py" in publish
-    assert "candidate/JameFirewall.exe" not in publish
-    assert "candidate/dist/JameFirewall.exe" not in publish
+    assert "candidate/RFirewall.exe" not in publish
+    assert "candidate/dist/RFirewall.exe" not in publish
 
 
 def test_recovery_downloads_prior_verified_artifact_without_rebuild() -> None:

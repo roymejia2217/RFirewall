@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from jame_firewall.infrastructure.os.filesystem import OSFileSystemAdapter
+from rfirewall.infrastructure.os.filesystem import OSFileSystemAdapter
 
 
 def test_prune_redundant_child_paths() -> None:

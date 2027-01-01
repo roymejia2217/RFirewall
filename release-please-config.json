@@ -3,13 +3,13 @@
   "packages": {
     ".": {
       "release-type": "python",
-      "package-name": "JameFirewall",
+      "package-name": "RFirewall",
       "bump-minor-pre-major": true,
       "include-component-in-tag": false,
       "skip-changelog": true,
       "force-tag-creation": true,
       "extra-files": [
-        "src/jame_firewall/__init__.py"
+        "src/rfirewall/__init__.py"
       ]
     }
   }

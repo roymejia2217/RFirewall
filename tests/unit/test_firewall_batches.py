@@ -6,11 +6,11 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from jame_firewall.core.entities import FirewallRule, ProcessResult, ProcessStatus, RuleDirection
-from jame_firewall.core.exceptions import FirewallExecutionError, OperationDeadlineExceeded
-from jame_firewall.core.execution import operation_budget
-from jame_firewall.core.rule_identity import MANAGED_GROUP, managed_rule_name
-from jame_firewall.infrastructure.firewall.netsh_adapter import WindowsNetshAdapter
+from rfirewall.core.entities import FirewallRule, ProcessResult, ProcessStatus, RuleDirection
+from rfirewall.core.exceptions import FirewallExecutionError, OperationDeadlineExceeded
+from rfirewall.core.execution import operation_budget
+from rfirewall.core.rule_identity import MANAGED_GROUP, managed_rule_name
+from rfirewall.infrastructure.firewall.netsh_adapter import WindowsNetshAdapter
 
 
 def rules_for(count: int, component: str = "helper") -> list[FirewallRule]:

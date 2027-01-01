@@ -5,10 +5,10 @@ from dataclasses import dataclass, field
 
 import pytest
 
-from jame_firewall.core.exceptions import InstanceCoordinationError
-from jame_firewall.core.ports import InstanceLockPort
-from jame_firewall.infrastructure.os._win32_mutex import _same_security_descriptor
-from jame_firewall.infrastructure.os.instance_lock import WindowsInstanceLock
+from rfirewall.core.exceptions import InstanceCoordinationError
+from rfirewall.core.ports import InstanceLockPort
+from rfirewall.infrastructure.os._win32_mutex import _same_security_descriptor
+from rfirewall.infrastructure.os.instance_lock import WindowsInstanceLock
 
 
 @dataclass
@@ -147,11 +147,11 @@ def test_kernel_acl_protection_flag_does_not_change_owner_or_permissions() -> No
     "name",
     [
         "",
-        "Local\\JameFirewall.Instance",
+        "Local\\RFirewall.Instance",
         "Global\\Other",
-        "Global\\JameFirewall.Instance\\Extra",
-        "Global\\JameFirewall.Instance\x00extra",
-        "Global\\JameFirewall." + "x" * 260,
+        "Global\\RFirewall.Instance\\Extra",
+        "Global\\RFirewall.Instance\x00extra",
+        "Global\\RFirewall." + "x" * 260,
     ],
 )
 def test_mutex_name_cannot_change_scope_or_truncate(name: str) -> None:

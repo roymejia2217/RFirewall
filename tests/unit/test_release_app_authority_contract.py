@@ -19,8 +19,8 @@ def test_release_job_uses_pinned_github_app_token() -> None:
 
     assert f"actions/create-github-app-token@{APP_ACTION_SHA}" in release
     assert "id: release-app-token" in release
-    assert "vars.JAMEFIREWALL_RELEASE_APP_CLIENT_ID" in release
-    assert "secrets.JAMEFIREWALL_RELEASE_APP_PRIVATE_KEY" in release
+    assert "vars.RFIREWALL_RELEASE_APP_CLIENT_ID" in release
+    assert "secrets.RFIREWALL_RELEASE_APP_PRIVATE_KEY" in release
     assert "permission-contents: write" in release
     assert "permission-workflows: write" in release
     assert "permission-issues: write" in release
@@ -59,9 +59,9 @@ def test_release_app_credentials_do_not_escape_orchestration_job() -> None:
     release = _release_job()
     publish = workflow.split("  publish-windows:\n", 1)[1]
 
-    assert workflow.count("JAMEFIREWALL_RELEASE_APP_CLIENT_ID") == 1
-    assert workflow.count("JAMEFIREWALL_RELEASE_APP_PRIVATE_KEY") == 1
-    assert "JAMEFIREWALL_RELEASE_APP_CLIENT_ID" not in publish
-    assert "JAMEFIREWALL_RELEASE_APP_PRIVATE_KEY" not in publish
+    assert workflow.count("RFIREWALL_RELEASE_APP_CLIENT_ID") == 1
+    assert workflow.count("RFIREWALL_RELEASE_APP_PRIVATE_KEY") == 1
+    assert "RFIREWALL_RELEASE_APP_CLIENT_ID" not in publish
+    assert "RFIREWALL_RELEASE_APP_PRIVATE_KEY" not in publish
     assert "release-app-token.outputs.token" not in publish
     assert "continue-on-error" not in release

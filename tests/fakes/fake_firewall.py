@@ -2,10 +2,10 @@
 
 from pathlib import Path
 
-from jame_firewall.core.entities import FirewallInventory, FirewallRule, RuleDirection
-from jame_firewall.core.exceptions import FirewallExecutionError
-from jame_firewall.core.execution import check_operation_budget
-from jame_firewall.core.rule_identity import MANAGED_GROUP, managed_rule_name
+from rfirewall.core.entities import FirewallInventory, FirewallRule, RuleDirection
+from rfirewall.core.exceptions import FirewallExecutionError
+from rfirewall.core.execution import check_operation_budget
+from rfirewall.core.rule_identity import MANAGED_GROUP, managed_rule_name
 
 
 class InMemoryFirewallAdapter:

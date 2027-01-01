@@ -10,7 +10,7 @@
       ],
       "exclude": [
         "~DEFAULT_BRANCH",
-        "refs/heads/release-please--branches--main--components--JameFirewall"
+        "refs/heads/release-please--branches--main--components--RFirewall"
       ]
     }
   },

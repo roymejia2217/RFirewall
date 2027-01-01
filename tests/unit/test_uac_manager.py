@@ -5,7 +5,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from jame_firewall.infrastructure.os.uac_manager import WindowsUACAdapter
+from rfirewall.infrastructure.os.uac_manager import WindowsUACAdapter
 
 
 def test_uac_manager_non_windows_behavior() -> None:

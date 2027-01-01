@@ -10,9 +10,9 @@ from pathlib import Path
 
 import pytest
 
-from jame_firewall.core.cancellation import CancellationToken
-from jame_firewall.core.exceptions import OperationCancelledError
-from jame_firewall.infrastructure.os.filesystem import OSFileSystemAdapter, ScanLimits
+from rfirewall.core.cancellation import CancellationToken
+from rfirewall.core.exceptions import OperationCancelledError
+from rfirewall.infrastructure.os.filesystem import OSFileSystemAdapter, ScanLimits
 
 pytestmark = [
     pytest.mark.windows_only,

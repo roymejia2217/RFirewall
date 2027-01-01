@@ -1,4 +1,4 @@
-"""Configuración global de Pytest y fixtures para JameFirewall."""
+"""Configuración global de Pytest y fixtures para RFirewall."""
 
 import sys
 import types

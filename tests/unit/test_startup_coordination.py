@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from jame_firewall import __main__ as entry
+from rfirewall import __main__ as entry
 
 
 @dataclass
@@ -75,7 +75,7 @@ class StartupHarness:
         monkeypatch.setattr(entry, "WindowsUACAdapter", FakeUAC)
         monkeypatch.setattr(entry, "WindowsInstanceLock", FakeLock, raising=False)
         monkeypatch.setattr(entry, "AppContainer", FakeContainer)
-        monkeypatch.setattr(entry, "JameFirewallApp", FakeApp)
+        monkeypatch.setattr(entry, "RFirewallApp", FakeApp)
         monkeypatch.setattr(entry, "_notify_startup", notify, raising=False)
 
 

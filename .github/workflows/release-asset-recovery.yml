@@ -68,7 +68,7 @@ jobs:
           test "$RELEASE_TAG" = "v$RELEASE_VERSION"
 
           RUN_METADATA="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID")"
-          test "$(jq -r '.name' <<<"$RUN_METADATA")" = "JameFirewall CI/CD & Automated Release Pipeline"
+          test "$(jq -r '.name' <<<"$RUN_METADATA")" = "RFirewall CI/CD & Automated Release Pipeline"
           test "$(jq -r '.path' <<<"$RUN_METADATA")" = ".github/workflows/ci-build-release.yml"
           test "$(jq -r '.head_branch' <<<"$RUN_METADATA")" = "main"
           test "$(jq -r '.event' <<<"$RUN_METADATA")" = "push"
@@ -85,7 +85,7 @@ jobs:
           test "$(jq -r '.object.type' <<<"$TAG_METADATA")" = "commit"
           test "$(jq -r '.object.sha' <<<"$TAG_METADATA")" = "$RELEASE_TARGET_SHA"
 
-          CANONICAL_NAME="JameFirewall-v${RELEASE_VERSION}-windows-x64.exe"
+          CANONICAL_NAME="RFirewall-v${RELEASE_VERSION}-windows-x64.exe"
           CHECKSUM_NAME="$CANONICAL_NAME.sha256"
           EXISTING_ASSETS="$(jq -r '.assets[].name' <<<"$RELEASE_METADATA")"
 
@@ -121,7 +121,7 @@ jobs:
           RELEASE_VERSION: ${{ inputs.release_version }}
         run: |
           set -euo pipefail
-          CANONICAL_NAME="JameFirewall-v${RELEASE_VERSION}-windows-x64.exe"
+          CANONICAL_NAME="RFirewall-v${RELEASE_VERSION}-windows-x64.exe"
           gh release upload "$RELEASE_TAG" \
             "candidate/$CANONICAL_NAME" \
             "candidate/$CANONICAL_NAME.sha256"
